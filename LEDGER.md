@@ -10,10 +10,10 @@ Owner decisions (2026-12-21 intake): architecture = ExAnte v2 rework; deploy = u
 | T2 | Data audit: PredEx, NyayaFacts, FIRAC-APPEALS, NyayaRAG | data auditor | T1 | complete | this file, Data audit | NyayaFacts train_multi contains all test+dev rows (verified) |
 | T3 | Build prepared dataset (splits frozen, dedup, laws, case types) | data engineer | T2 | complete | training/build_data.py, prepared/ | prepared/audit.json: leak checks 0 text / 0 names |
 | T4 | Kaggle training: chunked full-judgment model, facts model, baselines, index | ML engineer | T3 | running | training/train_kaggle.py; .omni/kaggle/ | local smoke run ALL DONE in 14.9 min (smoke.log, 00:55); dataset kabhishekk1/exante-v2-prepared; kernel kabhishekk1/exante-v2-training |
-| T5 | App rework: core service, dashboard, Predict, Lookup, About, Metrics & Status | app engineer | T3 (mock), T4 | pending | app/, app.py | |
-| T6 | Tests (offline) + local run + HTTP checks | builder | T5 | pending | tests/ | |
+| T5 | App rework: core service, dashboard, Predict, Lookup, About, Metrics & Status | app engineer | T3 (mock), T4 | review | app/, gradio_app.py | runs on smoke artifacts; HTTP predict (judgment + description), search, status checked 2026-12-21 02:50; fixed explanation contradicting the headline and Articles > 395 |
+| T6 | Tests (offline) + local run + HTTP checks | builder | T5 | running | tests/ | 35 offline tests pass; re-run HTTP checks on the real artifacts after T4 |
 | T7 | Independent review pass | reviewer (subagent) | T6 | pending | | |
-| T8 | Deploy Space, GitHub repo, CI | deployer | T7 | pending | | |
+| T8 | Deploy Space, GitHub repo, CI | deployer | T7 | running | github.com/abhishekji1/exante (private) | CI run 50680607453 green (test job); deploy job off until HF_SPACE var is set after the artifacts upload |
 | T9 | Docs: DOCUMENTATION.md/.docx + Documentations/ PDFs | writer | T8 | pending | | |
 
 ## Data audit (verified 2026-12-21)
