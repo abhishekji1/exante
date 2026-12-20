@@ -12,12 +12,23 @@ from datetime import datetime, timezone
 from fastapi import HTTPException, Request
 
 
+def ip_from_forwarded(fwd: str | None, peer: str | None) -> str:
+    """The visitor's address behind a proxy. A client can put anything on the LEFT of X-Forwarded-For, but each proxy
+    appends what it saw on the right, so the right-most public address is the one the edge proxy saw. Private and
+    loopback hops (the platform's internal proxies) are skipped."""
+    import ipaddress
+    for hop in reversed([h.strip() for h in (fwd or "").split(",") if h.strip()]):
+        try:
+            ip = ipaddress.ip_address(hop)
+        except ValueError:
+            continue
+        if ip.is_global:
+            return str(ip)
+    return peer or "unknown"
+
+
 def client_ip(request: Request) -> str:
-    # HF Spaces / most PaaS sit behind a proxy; the first X-Forwarded-For hop is the visitor.
-    fwd = request.headers.get("x-forwarded-for")
-    if fwd:
-        return fwd.split(",")[0].strip()
-    return request.client.host if request.client else "unknown"
+    return ip_from_forwarded(request.headers.get("x-forwarded-for"), request.client.host if request.client else None)
 
 
 class RateLimiter:
@@ -69,6 +80,12 @@ class DailyBudget:
                 return False
             self._count += 1
             return True
+
+    def used(self) -> int:
+        """Calls used today (0 after the UTC day rolls over, even before the next call)."""
+        today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        with self._lock:
+            return self._count if today == self._day else 0
 
 
 def check_access_code(provided: str | None) -> None:

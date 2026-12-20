@@ -175,3 +175,33 @@ def test_constitution_articles_above_395_are_dropped():
     laws = bd.firac_laws(rules)
     assert ("Constitution of India", "Article 14") in laws
     assert not any(p.endswith("482") for _, p in laws)
+
+
+# ---------------------------------------------------------------- review fixes (2026-12-21)
+def test_forwarded_for_ignores_spoofed_left_hops():
+    from app.guard import ip_from_forwarded
+    assert ip_from_forwarded("1.2.3.4, 8.8.8.8, 10.0.0.5", "10.0.0.9") == "8.8.8.8"     # right-most public hop
+    assert ip_from_forwarded("evil, 9.9.9.9", None) == "9.9.9.9"
+    assert ip_from_forwarded(None, "127.0.0.1") == "127.0.0.1"
+    assert ip_from_forwarded("10.1.1.1", "172.16.0.2") == "172.16.0.2"
+
+
+def test_daily_budget_used_rolls_over():
+    from app.guard import DailyBudget
+    b = DailyBudget(3)
+    assert b.take() and b.used() == 1
+    b._day = "2000-01-01"
+    assert b.used() == 0
+
+
+def test_unknown_provisions_flags_only_new_ones():
+    from app.text_utils import unknown_provisions
+    out = unknown_provisions("See Section 302 and Article 21 and Section 25F.", ["Section 302, Indian Penal Code"], "under article 21")
+    assert out == ["Section 25F"]
+
+
+def test_near_duplicate_keys_ignore_spacing():
+    import build_data as bd
+    a = "The appellant  was convicted. " * 60
+    b = "The appellant was convicted ." * 60
+    assert bd.text_hash(a) == bd.text_hash(b) and bd.near_keys(a) == bd.near_keys(b)

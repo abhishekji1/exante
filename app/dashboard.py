@@ -13,7 +13,9 @@ ACC, REJ = "#2e9e5b", "#d64545"
 SEQ = ["#2a6fdb", "#f28e2b", "#59a14f", "#b07aa1", "#e15759", "#76b7b2", "#edc948", "#9c755f"]
 LAYOUT = dict(template="plotly_white", margin=dict(l=10, r=10, t=50, b=10), height=380, font=dict(size=12),
               title_font=dict(size=15))
-TEST_NAMES = {"predex_test": "PredEx test (full judgments)", "firac_2024": "FIRAC 2024-26 (facts only, temporal)",
+TEST_NAMES = {"predex_test": "PredEx test (full judgments)",
+              "predex_test_clean": "PredEx test, clean (no copy in v1's training data)",
+              "firac_2024": "FIRAC 2024-26 (facts only, temporal)",
               "nyayafacts_gold": "NyayaFacts expert facts (PredEx test cases)"}
 
 
@@ -49,8 +51,9 @@ class Dashboard:
 
     def models_for(self, test_set):
         p = self.preds[self.preds["test_set"] == test_set]
-        acc = p.groupby("model")["is_correct"].mean().sort_values(ascending=False)
-        return list(acc.index)
+        from sklearn.metrics import f1_score          # same order as the metric tables: best macro F1 first
+        f1 = p.groupby("model").apply(lambda g: f1_score(g["true_label"], g["pred_label"], average="macro"))
+        return list(f1.sort_values(ascending=False).index)
 
     def _filter(self, decades, types, sources):
         c = self.cases
@@ -138,9 +141,10 @@ class Dashboard:
         f2.update_traces(marker_color="#2a6fdb", textposition="outside")
         f2.update_layout(xaxis_title="Cases", yaxis_title=None, **{**LAYOUT, "height": 420})
         ar = a.groupby("act")["label"].agg(rate="mean", cases="size")
-        ar = ar[ar["cases"] >= min(100, max(10, len(c) // 150))].sort_values("rate").tail(12).reset_index()
-        f3 = px.bar(ar, x="rate", y="act", orientation="h", text=ar["rate"].map("{:.0%}".format), hover_data={"cases": True},
-                    title=titles[2] + " (Acts with enough cases)")
+        ar = ar[ar["cases"] >= min(100, max(10, len(c) // 150))].sort_values("rate").reset_index()   # every eligible Act
+        shown = pd.concat([ar.head(6), ar.tail(6)]).drop_duplicates("act") if len(ar) > 12 else ar
+        f3 = px.bar(shown, x="rate", y="act", orientation="h", text=shown["rate"].map("{:.0%}".format), hover_data={"cases": True},
+                    title=titles[2] + (" (6 highest and 6 lowest)" if len(ar) > 12 else " (Acts with enough cases)"))
         f3.update_traces(marker_color=ACC, textposition="outside")
         f3.update_layout(xaxis_title=None, yaxis_title=None, xaxis_tickformat=".0%", xaxis_range=[0, 1], **{**LAYOUT, "height": 420})
         h = c[c["decade_label"] != "Unknown"]
@@ -151,7 +155,7 @@ class Dashboard:
               f"Section or Article we could detect, covering {s['law'].nunique():,} provisions.",
               f"Most cited provision: {top[0]} ({int(s[s['law'] == top[0]]['case_id'].nunique()):,} cases)."]
         if len(ar):
-            tk.append(f"Among Acts with enough cases, appeals under the {ar['act'].iloc[-1]} succeed most often "
+            tk.append(f"Among the {len(ar)} Acts with enough cases, appeals under the {ar['act'].iloc[-1]} succeed most often "
                       f"({ar['rate'].iloc[-1]:.0%}) and under the {ar['act'].iloc[0]} least often ({ar['rate'].iloc[0]:.0%}).")
         return head, f1, f2, f3, f4, "#### Key takeaways (this selection)\n" + "\n".join(f"- {x}" for x in tk)
 

@@ -10,6 +10,45 @@ MARKERS = re.compile(r"\b(appellants?|respondents?|high court|learned counsel|im
                      r"section \d+|article \d+|judgment|tribunal|appellate|assessee|s\. ?\d+|order dated|the court)\b", re.I)
 
 
+def norm_text(t: str) -> str:
+    """Letters and digits only, lower case: copies that differ in spacing or punctuation compare equal."""
+    return re.sub(r"[^a-z0-9]", "", (t or "").lower())
+
+
+PROVISION = re.compile(r"\b(Section|Article)s?\s+(\d+[A-Z]{0,2})\b", re.I)
+
+
+def unknown_provisions(text: str, allowed_laws: list[str], source: str) -> list[str]:
+    """Sections and Articles the LLM named that are neither in the retrieved law list nor in the user's text."""
+    known = {(k.lower(), n.upper()) for k, n in PROVISION.findall(" ".join(allowed_laws) + " " + (source or ""))}
+    out = []
+    for k, n in PROVISION.findall(text or ""):
+        key = (k.lower(), n.upper())
+        if key not in known and f"{k.capitalize()} {n.upper()}" not in out:
+            out.append(f"{k.capitalize()} {n.upper()}")
+    return out
+
+
+def shingle_hashes(text: str, k: int = 8, mod: int = 8) -> np.ndarray:
+    """Sampled fingerprints of a text: CRC32 of every k-word window (lower-case words), keeping those divisible by mod.
+    Two texts that share a passage share these values; unrelated cases share almost none."""
+    import zlib
+    w = re.findall(r"[a-z0-9]+", (text or "").lower())
+    hs = {zlib.crc32(" ".join(w[i:i + k]).encode()) for i in range(max(0, len(w) - k + 1))}
+    return np.array(sorted(h for h in hs if h % mod == 0), dtype=np.uint32)
+
+
+def shared_rows(q: np.ndarray, hashes: np.ndarray, rows: np.ndarray, n_rows: int, min_shared: int = 4,
+                min_frac: float = 0.2) -> np.ndarray:
+    """Rows whose text shares at least max(min_shared, min_frac of the query's fingerprints) with the query."""
+    if not len(q) or not len(hashes):
+        return np.zeros(0, dtype=int)
+    lo, hi = np.searchsorted(hashes, q, "left"), np.searchsorted(hashes, q, "right")
+    hit = np.concatenate([rows[a:b] for a, b in zip(lo, hi) if b > a] or [np.zeros(0, dtype=rows.dtype)])
+    counts = np.bincount(hit, minlength=n_rows)
+    return np.flatnonzero(counts >= max(min_shared, int(min_frac * len(q))))
+
+
 def clean(t: str) -> str:
     return re.sub(r"\s+", " ", t or "").strip()
 

@@ -20,6 +20,7 @@ from fastapi import HTTPException
 
 from app import core
 from app.dashboard import TEST_NAMES, Dashboard, cards
+from app.guard import ip_from_forwarded
 from app.llm_router import status_text
 
 
@@ -37,8 +38,7 @@ M = core.METRICS
 def client_ip(request: gr.Request | None) -> str:
     if request is None:
         return "local"
-    fwd = request.headers.get("x-forwarded-for")
-    return fwd.split(",")[0].strip() if fwd else (request.client.host if request.client else "unknown")
+    return ip_from_forwarded(request.headers.get("x-forwarded-for"), request.client.host if request.client else None)
 
 
 def esc(s) -> str:
@@ -65,14 +65,16 @@ def predict(text, mode_label, request: gr.Request = None):
         raise gr.Error(e.detail)
     parts = []
     if res["input_kind"] == "description":
-        parts.append("> ℹ️ This reads as a description, so it was rewritten as facts and answered by the **facts-only model**. "
-                     "Facts-only forecasts are honest but harder: give real weight to how the similar earlier cases were decided.")
+        parts.append("> ℹ️ Your text was rewritten as neutral facts and answered by the **facts-only model**. "
+                     "Facts-only forecasts are honest but harder: give real weight to how the similar decided cases went.")
     out = f"Too close to call (leaning {res['label'].lower()})" if res["close_call"] else f"Appeal likely {res['label'].lower()}"
     v, rel = res["similar_vote"], res["reliability"]
     parts.append(f"## {out}\n**Confidence:** {res['confidence']:.0%} &nbsp;·&nbsp; **Chance the appeal is accepted:** "
-                 f"{res['probability_accepted']:.0%} &nbsp;·&nbsp; **Similar earlier cases accepted:** {v['accepted']} of {v['of']}")
+                 f"{res['probability_accepted']:.0%} &nbsp;·&nbsp; **Similar decided cases accepted:** {v['accepted']} of {v['of']}")
     if rel and rel["test_accuracy"] is not None:
-        parts.append(f"<sub>On unseen test cases, this model was right {rel['test_accuracy']:.0%} of the time when its confidence "
+        where = ("PredEx test judgments" if res["track"] == "judgment" else
+                 "FIRAC 2024-26 test facts (measured on case facts, not on rewritten descriptions)")
+        parts.append(f"<sub>On {where}, this model was right {rel['test_accuracy']:.0%} of the time when its confidence "
                      f"was {rel['band']} ({rel['test_cases']:,} cases).</sub>")
     if res.get("facts"):
         parts.append(f"<details><summary><b>How your description was read (rewritten as facts)</b></summary>\n\n{esc(res['facts'])}\n\n</details>")
@@ -81,13 +83,14 @@ def predict(text, mode_label, request: gr.Request = None):
     if res.get("explanation"):
         parts.append("### Explanation\n" + res["explanation"])
     if res["key_words"]:
-        parts.append("### Words that pushed towards this outcome\n" + esc(", ".join(res["key_words"])))
+        parts.append("### Words a simple keyword model links to this outcome\n<sub>From the TF-IDF baseline, not from the "
+                     "InLegalBERT model that made the prediction.</sub>\n\n" + esc(", ".join(res["key_words"])))
     ai = res["llm"][-1] if res["llm"] else None
     parts.append(f"<sub>Model: {res['model']}. " + (f"AI: {ai['provider']} · {ai['model']}. " if ai else "") +
                  f"Answered in {res['latency_ms'] / 1000:.1f} s. Academic project, not legal advice.</sub>")
     laws = "### Laws that may be relevant\n" + ("\n".join(f"- {esc(x['law'])} · cited in {x['cases']} of the similar cases"
                                                          for x in res["laws"]) or "_No Acts or Articles were found in the similar cases._")
-    cases = "### Five most similar earlier cases\n" + "\n".join(case_line(c) for c in res["similar_cases"])
+    cases = "### Five most similar decided cases\n<sub>From any year; Case lookup shows only earlier ones.</sub>\n\n" + "\n".join(case_line(c) for c in res["similar_cases"])
     return "\n\n".join(parts), laws, cases
 
 
@@ -104,7 +107,8 @@ EXAMPLES = [
 def find_cases(q):
     hits = core.search(q or "")
     choices = [f"{h['case_name'][:90]} ({h['year'] or '?'}, {h['outcome']}) · {h['case_id']}" for h in hits]
-    msg = f"{len(hits)} match(es)" if hits else ("No matching case." if q and len(q.strip()) >= 3 else "")
+    msg = (f"Showing the first {len(hits)} matches; type more of the name to narrow them." if len(hits) >= 20
+           else f"{len(hits)} match(es)") if hits else ("No matching case." if q and len(q.strip()) >= 3 else "")
     return gr.update(choices=choices, value=choices[0] if choices else None), msg
 
 
@@ -150,7 +154,9 @@ def headline():
     gap = M["comparisons"].get("leakage_gap_same_cases", {})
     mc = M["comparisons"].get("v2_full_vs_v1_on_predex_test", {})
     fmt = lambda x: "n/a" if x is None else f"{x:.3f}"
-    items = [("Full judgment: v2 macro F1", fmt(v2), f"v1 deployed: {fmt(v1)}; McNemar p = {mc.get('p_value', 'n/a')}"),
+    c1, c2 = g("predex_test_clean", "v1 InLegalBERT last-512 (deployed)"), g("predex_test_clean", "v2 full")
+    items = [("Full judgment: v2 macro F1", fmt(v2), f"v1 deployed: {fmt(v1)}; McNemar p = {mc.get('p_value', 'n/a')}. "
+              f"Clean subset: v2 {fmt(c2)} vs v1 {fmt(c1)}"),
              ("Facts only (2024-26): v2 macro F1", fmt(fx), f"majority-class baseline: {fmt(fmaj)}"),
              ("Leakage gap, same cases", fmt((gap.get("full_judgment", {}).get("macro_f1") or 0) - (gap.get("facts_only", {}).get("macro_f1") or 0)) if gap else "n/a",
               f"full judgment {fmt(gap.get('full_judgment', {}).get('macro_f1'))} vs facts {fmt(gap.get('facts_only', {}).get('macro_f1'))} on {gap.get('cases', 0):,} cases"),
@@ -187,10 +193,14 @@ def status_view():
     return info, pd.DataFrame(prov or [{"Priority": "-", "Provider": "No LLM key configured", "State": "-", "Next model": "-", "Note": ""}])
 
 
+_A = M.get("data_audit", {}).get("predex", {})
+_R = _A.get("rows_with_text_by_split", {})
 ABOUT = f"""
 **Data.** {len(core.corpus):,} Supreme Court of India judgments from 1950 to 2026:
-- **PredEx** (14,785 cases, Apache 2.0) for the full-judgment model, kept on the same split as v1: 10,743 training, 1,199 tuning and 2,795 test cases.
-  48 training cases that duplicated tuning or test cases were removed.
+- **PredEx** (14,785 cases, Apache 2.0) for the full-judgment model, kept on the same test split as v1: {_R.get("train", 0):,} training, {_R.get("dev", 0):,} tuning and {_R.get("test", 0):,} test cases.
+  {_R.get("train_removed_duplicate", 0):,} training cases were removed because they copied a tuning or test case (same text after
+  ignoring spacing and punctuation, same opening or ending, or same case name). {_A.get("test_cases_with_a_copy_in_v1_train", 0):,} test
+  cases had such a copy in v1's training data, so results are also reported without them (the "clean" PredEx test).
 - **NyayaFacts** (TathyaNyaya, Apache 2.0): expert-written facts for 12,000+ of those cases.
 - **FIRAC-APPEALS** (NLLP 2026, CC-BY 4.0): 37,894 appeals with leakage-reduced facts.
   Its cases decided from July 2024 on are the temporal test set.
@@ -203,11 +213,12 @@ ABOUT = f"""
 
 Both models' confidence is calibrated (temperature scaling). The 20% least confident results are marked *too close to call*.
 
-**Similar earlier cases.** Each case is turned into a vector (BGE-small) and also indexed by keywords (BM25). The two rankings are merged.
-In Case lookup, only cases decided in or before the case's year are shown.
+**Similar decided cases.** Each case is turned into a vector (BGE-small) and also indexed by keywords (BM25). The two rankings are merged.
+In Case lookup, only cases decided in or before the case's year are shown. A pasted case is never shown as its own match.
 
 **Explanation.** A large language model writes it using only the prediction, the similar cases and their laws.
-It is reached through a fallback router (Groq first, then OpenAI). Citations to cases that were not retrieved are removed automatically.
+It is reached through a fallback router (Groq first, then OpenAI). Citations to cases that were not retrieved are removed automatically,
+and Sections or Articles that are not in the similar cases or your text are flagged.
 
 **Limits.**
 - A full judgment still contains the court's own reasoning, so that score overstates a true forecast.
@@ -269,8 +280,9 @@ with gr.Blocks(title="ExAnte: Supreme Court judgment analytics") as demo:
                         m_f2, m_f3 = gr.Plot(), gr.Plot()
                     m_f4 = gr.Plot()
                     m_out = [m_cards, m_f1, m_f2, m_f3, m_f4]
-                    m_ts.change(lambda ts: gr.update(choices=dash.models_for(ts), value=dash.models_for(ts)[0]), m_ts, m_sel)
-                    m_sel.change(dash.models_page, [m_ts, m_sel], m_out)
+                    m_ts.change(lambda ts: gr.update(choices=dash.models_for(ts), value=dash.models_for(ts)[0]), m_ts, m_sel,
+                                api_visibility="private").then(dash.models_page, [m_ts, m_sel], m_out, api_visibility="private")
+                    m_sel.change(dash.models_page, [m_ts, m_sel], m_out, api_name="models_page")
                     demo.load(dash.models_page, [m_ts, m_sel], m_out)
 
         with gr.Tab("Predict an outcome"):
@@ -302,28 +314,31 @@ with gr.Blocks(title="ExAnte: Supreme Court judgment analytics") as demo:
             gr.Markdown(ABOUT)
 
         with gr.Tab("Metrics & Status"):
-            gr.Markdown("### Headline results (unseen test cases)")
+            gr.Markdown("### Headline results (test cases the models never trained on)")
             gr.HTML(headline())
             gr.Plot(dash.f1_by_test())
             for ts in [t for t in TEST_NAMES if t in M["tests"]]:
                 gr.Markdown(f"#### {M['tests'][ts]['label']}")
                 gr.Dataframe(metric_table(ts), interactive=False, wrap=True)
-            mc = M["comparisons"].get("v2_full_vs_v1_on_predex_test")
-            if mc:
-                gr.Markdown(f"**v2 vs v1 on the same {mc['cases']:,} PredEx test cases (McNemar):** v2 right where v1 was wrong "
-                            f"in {mc['b_right_a_wrong']:,} cases; v1 right where v2 was wrong in {mc['a_right_b_wrong']:,}; "
-                            f"p = {mc['p_value']}.")
+            for key, what in (("v2_full_vs_v1_on_predex_test", "PredEx test cases"),
+                              ("v2_full_vs_v1_on_predex_test_clean", "clean PredEx test cases (no copy in v1's training data)")):
+                mc = M["comparisons"].get(key)
+                if mc:
+                    gr.Markdown(f"**v2 vs v1 on the same {mc['cases']:,} {what} (McNemar):** v2 right where v1 was wrong "
+                                f"in {mc['b_right_a_wrong']:,} cases; v1 right where v2 was wrong in {mc['a_right_b_wrong']:,}; "
+                                f"p = {mc['p_value']}.")
             gr.Plot(dash.risk_coverage())
             gr.Markdown("#### Training runs (Kaggle, 2x T4)")
             gr.Dataframe(training_table(), interactive=False, wrap=True)
             gr.Markdown(f"#### Published results for context\n<sub>{PUBLISHED['note']}</sub>")
-            gr.Dataframe(pd.DataFrame(PUBLISHED["rows"]).rename(columns=str.capitalize), interactive=False, wrap=True)
+            gr.Dataframe(pd.DataFrame(PUBLISHED["rows"]).rename(columns={"benchmark": "Benchmark", "model": "Model", "accuracy": "Accuracy",
+                                                                         "macro_f1": "Macro F1", "source": "Source", "url": "Link"}),
+                         interactive=False, wrap=True)
             gr.Markdown("### Live status")
             s_cards = gr.HTML()
             s_prov = gr.Dataframe(interactive=False, label="LLM priority list (fallback order)")
             gr.Button("Refresh status").click(status_view, outputs=[s_cards, s_prov])
             demo.load(status_view, outputs=[s_cards, s_prov])
-            gr.JSON(value=lambda: core.status(), label="Raw status", visible=False)
 
 if __name__ == "__main__":
     demo.queue(default_concurrency_limit=2).launch(server_name=os.environ.get("HOST", "127.0.0.1"),

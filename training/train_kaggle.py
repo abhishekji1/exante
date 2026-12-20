@@ -378,6 +378,7 @@ def build_index():
 
 # ------------------------------------------------------------------ summary
 TEST_LABELS = {"predex_test": "PredEx test, full judgment (v1 split, 2,795 cases)",
+               "predex_test_clean": "PredEx test without the cases v1 saw a copy of in training (clean subset)",
                "firac_2024": "FIRAC-APPEALS facts, decided Jul 2024 to 2026 (temporal, silver labels)",
                "nyayafacts_gold": "NyayaFacts expert facts of PredEx test cases (gold labels)"}
 
@@ -390,6 +391,10 @@ def summarise(base_info, index_info):
     v1["model"] = v1["model"].replace({"InLegalBERT (fine-tuned)": "v1 InLegalBERT last-512 (deployed)"}).map(
         lambda s: s if s.startswith("v1") else f"v1 {s}")
     allp = pd.concat(frames + [v1], ignore_index=True)
+    # clean PredEx subset: test cases with no copy (text, opening, ending or name) in v1's training split
+    contaminated = set(json.loads((INP / "audit.json").read_text())["predex"].get("test_case_ids_with_a_copy_in_v1_train", []))
+    clean = allp[(allp.test_set == "predex_test") & ~allp.case_id.isin(contaminated)].assign(test_set="predex_test_clean")
+    allp = pd.concat([allp, clean], ignore_index=True)
     allp["pred_label"] = (allp["prob_accepted"] >= 0.5).astype(int)
     allp["is_correct"] = (allp["pred_label"] == allp["true_label"]).astype(int)
     allp.to_csv(ev / "predictions_all.csv", index=False)
@@ -397,12 +402,14 @@ def summarise(base_info, index_info):
     for (ts, mname), g in allp.groupby(["test_set", "model"]):
         res.setdefault(ts, {"label": TEST_LABELS.get(ts, ts), "models": {}})["models"][mname] = metrics(g["true_label"], g["prob_accepted"])
     comp = {}
-    a = allp[(allp.test_set == "predex_test") & (allp.model == "v1 InLegalBERT last-512 (deployed)")].set_index("case_id")
+    for ts in ("predex_test", "predex_test_clean"):
+        a = allp[(allp.test_set == ts) & (allp.model == "v1 InLegalBERT last-512 (deployed)")].set_index("case_id")
+        b_ = allp[(allp.test_set == ts) & (allp.model == "v2 full")].set_index("case_id")
+        common = a.index.intersection(b_.index)
+        if len(common):
+            comp[f"v2_full_vs_v1_on_{ts}"] = {"cases": int(len(common)),
+                                              **mcnemar(a.loc[common, "is_correct"], b_.loc[common, "is_correct"])}
     b = allp[(allp.test_set == "predex_test") & (allp.model == "v2 full")].set_index("case_id")
-    common = a.index.intersection(b.index)
-    if len(common):
-        comp["v2_full_vs_v1_on_predex_test"] = {"cases": int(len(common)),
-                                                **mcnemar(a.loc[common, "is_correct"], b.loc[common, "is_correct"])}
     # leakage gap on the same cases: full judgment (v2 full) vs expert facts only (v2 facts)
     g = allp[(allp.test_set == "nyayafacts_gold") & (allp.model == "v2 facts")].set_index("case_id")
     common = b.index.intersection(g.index)

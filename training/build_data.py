@@ -54,8 +54,19 @@ def norm_name(s) -> str:
     return " ".join(s.split())
 
 
+def norm_text(t) -> str:
+    """Letters and digits only: copies that differ in spacing or punctuation become identical."""
+    return re.sub(r"[^a-z0-9]", "", html.unescape(str(t)).lower()) if isinstance(t, str) else ""
+
+
 def text_hash(t: str) -> str:
-    return hashlib.sha1(clean(t).lower()[:2000].encode("utf-8")).hexdigest()
+    return hashlib.sha1(norm_text(t).encode("utf-8")).hexdigest()
+
+
+def near_keys(t: str) -> tuple[str, str]:
+    """Keys for near-duplicates: the first and the last 400 normalised characters."""
+    n = norm_text(t)
+    return (n[:400], n[-400:]) if len(n) >= 800 else (n, n)
 
 
 def np_list(s) -> list[str]:
@@ -223,9 +234,22 @@ def main() -> None:
     full = full[(full["Label"] == full["label"]) | full["Label"].isna()].drop(columns="Label")
     full["name_n"] = full["case_name"].map(norm_name)
     full["h"] = full["text"].map(lambda t: text_hash(t) if isinstance(t, str) else None)
-    held_h = set(full.loc[full.split.isin(["dev", "test"]), "h"].dropna())
-    dup = (full["split"] == "train") & full["h"].isin(held_h)
+    keys = full["text"].map(lambda t: near_keys(t) if isinstance(t, str) else (None, None))
+    full["head"], full["tail"] = keys.str[0], keys.str[1]
+    held = full[full.split.isin(["dev", "test"])]
+    test = full[full.split == "test"]
+
+    def matches(frame, ref):        # same text (normalised), same opening, same ending, or same case name
+        return (frame["h"].isin(set(ref["h"].dropna())) | frame["head"].isin(set(ref["head"].dropna()))
+                | frame["tail"].isin(set(ref["tail"].dropna())) | frame["name_n"].isin(set(ref["name_n"])))
+    tr = full["split"] == "train"
+    dup = tr & matches(full, held)
+    # test cases that v1 saw in training (a copy of them was in v1's train split): reported as a separate, clean subset
+    tr_rows = full[tr]
+    contaminated = sorted(test.loc[matches(test, tr_rows), "case_id"])
     audit["predex"]["v1_train_rows_duplicating_dev_or_test_removed"] = int(dup.sum())   # v1 trained on these
+    audit["predex"]["test_cases_with_a_copy_in_v1_train"] = len(contaminated)
+    audit["predex"]["test_case_ids_with_a_copy_in_v1_train"] = contaminated
     full.loc[dup, "split"] = "train_removed_duplicate"
 
     # ---- 2. NyayaFacts: expert facts. Union of the released files, one row per case name; names that are ambiguous are dropped
@@ -256,11 +280,15 @@ def main() -> None:
     fr["label"] = fr["simplified_outcome_label"].map({"allowed": 1, "dismissed": 0})
     fr["name_n"] = fr["case_name"].map(norm_name)
     fr["word_count"] = fr["judgment_text"].map(lambda t: len(str(t).split()))
-    fr = fr[fr["facts"].str.split().str.len() >= 30]
+    fr = fr[fr["facts"].str.split().str.len() >= 30].reset_index(drop=True)
+    fr["case_id"] = [f"FX{i:05d}" for i in range(len(fr))]
 
     # ---- 4. facts-only rows and splits
     eval_names = set(full.loc[full["split"].isin(["dev", "test"]), "name_n"])
     firac_test_names = set(fr.loc[fr["fsplit"] == "test", "name_n"])
+    cross = (full["split"] == "train") & full["name_n"].isin(firac_test_names)
+    audit["predex"]["train_rows_in_firac_test_removed"] = int(cross.sum())
+    full.loc[cross, "split"] = "train_removed_duplicate"
     fb = fr[fr["label"].notna()].copy()
     fb["split"] = np.where(fb["fsplit"] == "test", "test_firac", np.where(fb["date"] >= FIRAC_DEV_FROM, "dev", "train"))
     before = int((fb["split"] == "train").sum())
@@ -268,7 +296,7 @@ def main() -> None:
     audit["firac"] = {"rows": len(fr), "binary_rows": int(fr["label"].notna().sum()), "other_dropped": int(fr["label"].isna().sum()),
                       "train_rows_removed_overlap_predex_eval": before - int((fb["split"] == "train").sum()),
                       "label_counts_by_split": {s: g["label"].value_counts().to_dict() for s, g in fb.groupby("split")}}
-    f_rows = [fb.assign(source="FIRAC", fid="FX" + fb.index.astype(str), text=fb["facts"])[
+    f_rows = [fb.assign(source="FIRAC", fid=fb["case_id"], text=fb["facts"])[
         ["fid", "source", "split", "label", "text", "year", "case_name", "name_n"]]]
     g = full[full["facts_gold"].notna()]
     g = g[g["split"].isin(["train", "dev", "test"])]
@@ -279,21 +307,28 @@ def main() -> None:
     held = set(facts.loc[facts["split"] != "train", "name_n"]) | firac_test_names
     facts = facts[~((facts["split"] == "train") & facts["name_n"].isin(held))]
     facts["h"] = facts["text"].map(text_hash)
-    eval_h = set(facts.loc[facts["split"] != "train", "h"])
-    facts = facts[~((facts["split"] == "train") & facts["h"].isin(eval_h))].drop_duplicates("h")
+    fk = facts["text"].map(near_keys)
+    facts["head"], facts["tail"] = fk.str[0], fk.str[1]
+    ev = facts[facts["split"] != "train"]
+    near = facts["h"].isin(set(ev["h"])) | facts["head"].isin(set(ev["head"])) | facts["tail"].isin(set(ev["tail"]))
+    facts = facts[~((facts["split"] == "train") & near)].drop_duplicates("h")
     facts["label"] = facts["label"].astype(int)
-    tr_names, tr_h = set(facts.loc[facts.split == "train", "name_n"]), set(facts.loc[facts.split == "train", "h"])
+    tr_names = set(facts.loc[facts.split == "train", "name_n"])
+    tr_h = set(facts.loc[facts.split == "train", "h"]) | set(facts.loc[facts.split == "train", "head"]) | set(facts.loc[facts.split == "train", "tail"])
     audit["facts"] = {"rows_by_split": facts["split"].value_counts().to_dict(),
                       "rows_by_source_split": facts.groupby(["source", "split"]).size().rename(lambda x: x).to_dict(),
                       "positive_share_by_split": facts.groupby("split")["label"].mean().round(4).to_dict(),
                       "leak_check_train_vs_eval_names": int(facts.loc[facts.split != "train", "name_n"].isin(tr_names).sum()),
-                      "leak_check_train_vs_eval_text": int(facts.loc[facts.split != "train", "h"].isin(tr_h).sum())}
+                      "leak_check_train_vs_eval_text": int((facts.loc[facts.split != "train", "h"].isin(tr_h)
+                                                            | facts.loc[facts.split != "train", "head"].isin(tr_h)
+                                                            | facts.loc[facts.split != "train", "tail"].isin(tr_h)).sum())}
     audit["facts"]["rows_by_source_split"] = {f"{a}/{b}": int(v) for (a, b), v in
                                              facts.groupby(["source", "split"]).size().items()}
     # full-judgment leak check (v1 split; dedup by v1)
     ft = full[full["text"].notna()]
-    tr_full = set(ft.loc[ft.split == "train", "h"])
-    audit["predex"]["leak_check_test_text_in_train"] = int(ft.loc[ft.split == "test", "h"].isin(tr_full).sum())
+    ftr, fte = ft[ft.split == "train"], ft[ft.split.isin(["dev", "test"])]
+    audit["predex"]["leak_check_test_text_in_train"] = int(matches(fte, ftr).sum())   # dev + test vs train, all keys
+    audit["predex"]["leak_check_firac_test_names_in_train"] = int(ftr["name_n"].isin(firac_test_names).sum())
     audit["predex"]["rows_with_text_by_split"] = ft["split"].value_counts().to_dict()
 
     # ---- 5. corpus for the dashboard and the similar-case search
@@ -306,8 +341,7 @@ def main() -> None:
     pc["facts_text"] = pc["facts_gold"]
     pc["issues"] = None
     fc = fr[~fr["name_n"].isin(set(full["name_n"])) & fr["label"].notna()].copy()
-    fc = fc.reset_index(drop=True)
-    fc["case_id"] = [f"FX{i:05d}" for i in range(len(fc))]
+    fc = fc.reset_index(drop=True)                       # keeps the FIRAC case_id given above
     fc["source"] = "FIRAC"
     fc["outcome"] = fc["label"].map({1: "Accepted", 0: "Rejected"})
     fc["laws_list"] = fc["laws"]
@@ -344,7 +378,7 @@ def main() -> None:
     # ---- 6. write
     full[full["text"].notna()][["case_id", "case_name", "split", "label", "year", "case_type", "text", "facts_gold"]].to_parquet(
         OUT / "full_cases.parquet", index=False)
-    facts.drop(columns=["h"]).to_parquet(OUT / "facts_cases.parquet", index=False)
+    facts.drop(columns=["h", "head", "tail"]).to_parquet(OUT / "facts_cases.parquet", index=False)
     corpus.to_parquet(OUT / "corpus.parquet", index=False, compression="zstd")
     stat.to_csv(OUT / "case_statutes.csv", index=False)
     acts.to_csv(OUT / "case_acts.csv", index=False)
@@ -352,7 +386,7 @@ def main() -> None:
     (OUT / "audit.json").write_text(json.dumps(audit, indent=2, default=str), encoding="utf-8")
     print(json.dumps(audit, indent=2, default=str))
     ok = audit["facts"]["leak_check_train_vs_eval_names"] == 0 and audit["facts"]["leak_check_train_vs_eval_text"] == 0
-    ok = ok and audit["predex"]["leak_check_test_text_in_train"] == 0
+    ok = ok and audit["predex"]["leak_check_test_text_in_train"] == 0 and audit["predex"]["leak_check_firac_test_names_in_train"] == 0
     if not ok:
         raise SystemExit("LEAK CHECK FAILED")
 
