@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+*.env
+ACCESS.md
+# data and training outputs (published to Kaggle and the Space, not to Git)
+data/raw/
+prepared/
+out/
+artifacts/
+smoke.log
+.omni/kaggle/output/
+.omni/*.db
+# owner-only description pack
+Description/
+.description/
+.omni/kaggle/kernel/*.py

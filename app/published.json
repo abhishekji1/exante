@@ -1,0 +1,20 @@
+{
+  "note": "Scores as reported by each paper. Splits, inputs and protocols differ, so they are context, not a like-for-like comparison. Checked 2026-12-21.",
+  "rows": [
+    {"benchmark": "PredEx test (full judgment)", "model": "RoBERTa-large (512-token chunks)", "accuracy": 0.7822, "macro_f1": 0.7827, "source": "Nigam et al., PredEx, Findings ACL 2024", "url": "https://arxiv.org/abs/2406.04136"},
+    {"benchmark": "PredEx test (full judgment)", "model": "XLNet-large", "accuracy": 0.7707, "macro_f1": 0.7722, "source": "Nigam et al., NyayaAnumana, COLING 2025, pp. 11135-11160 (Table 6)", "url": "https://huggingface.co/collections/L-NLProc/nyayaanumana-and-inlegalllama-models-6755809db3826df8fd96d570"},
+    {"benchmark": "PredEx test (full judgment)", "model": "INLegalLlama (CPT + SFT)", "accuracy": 0.7605, "macro_f1": 0.7601, "source": "Nigam et al., NyayaAnumana, COLING 2025, pp. 11135-11160 (Table 6)", "url": "https://huggingface.co/collections/L-NLProc/nyayaanumana-and-inlegalllama-models-6755809db3826df8fd96d570"},
+    {"benchmark": "PredEx test (full judgment)", "model": "InLegalBERT", "accuracy": 0.7526, "macro_f1": 0.7536, "source": "Nigam et al., PredEx, Findings ACL 2024", "url": "https://arxiv.org/abs/2406.04136"},
+    {"benchmark": "ILDC multi test (decision removed)", "model": "XLNet + BiGRU (hierarchical)", "accuracy": 0.7778, "macro_f1": 0.7779, "source": "Malik et al., ILDC, ACL 2021 (Table 4)", "url": "https://aclanthology.org/2021.acl-long.313.pdf"},
+    {"benchmark": "ILDC multi test (decision removed)", "model": "RoBERTa, last 512 tokens", "accuracy": 0.7126, "macro_f1": 0.7177, "source": "Malik et al., ILDC, ACL 2021 (Table 4)", "url": "https://aclanthology.org/2021.acl-long.313.pdf"},
+    {"benchmark": "ILDC test", "model": "Hierarchical RoBERTa-large + legal-NER masking", "accuracy": null, "macro_f1": 0.7847, "source": "Benedetto et al., AI and Law 33, 2025", "url": "https://doi.org/10.1007/s10506-024-09397-8"},
+    {"benchmark": "ILDC test", "model": "Fine-tuned 7B LLMs (best)", "accuracy": null, "macro_f1": 0.5548, "source": "Benedetto et al., AI and Law 33, 2025", "url": "https://doi.org/10.1007/s10506-024-09397-8"},
+    {"benchmark": "FIRAC-APPEALS SC test, facts only (n=1,356)", "model": "InLegalBERT", "accuracy": 0.770, "macro_f1": 0.700, "source": "Borcin and Jose, FIRAC-APPEALS, NLLP 2026", "url": "https://aclanthology.org/2026.nllp-1.36/"},
+    {"benchmark": "FIRAC-APPEALS SC test, facts only (n=1,356)", "model": "TF-IDF + LogReg", "accuracy": 0.733, "macro_f1": 0.629, "source": "Borcin and Jose, FIRAC-APPEALS, NLLP 2026", "url": "https://aclanthology.org/2026.nllp-1.36/"},
+    {"benchmark": "FIRAC-APPEALS SC test, facts only (n=1,356)", "model": "Qwen3.6-27B zero-shot", "accuracy": 0.694, "macro_f1": 0.663, "source": "Borcin and Jose, FIRAC-APPEALS, NLLP 2026", "url": "https://aclanthology.org/2026.nllp-1.36/"},
+    {"benchmark": "FIRAC-APPEALS SC test, facts only (n=1,356)", "model": "Majority class", "accuracy": 0.749, "macro_f1": 0.428, "source": "Borcin and Jose, FIRAC-APPEALS, NLLP 2026", "url": "https://aclanthology.org/2026.nllp-1.36/"},
+    {"benchmark": "NyayaFacts test (facts only, as released)", "model": "XLNet-large", "accuracy": 0.6061, "macro_f1": 0.6052, "source": "Nigam et al., TathyaNyaya, Findings IJCNLP-AACL 2025", "url": "https://aclanthology.org/2025.findings-ijcnlp.57"},
+    {"benchmark": "NyayaFacts test (facts only, as released)", "model": "InLegalBERT", "accuracy": 0.5932, "macro_f1": 0.5935, "source": "Nigam et al., TathyaNyaya, Findings IJCNLP-AACL 2025", "url": "https://aclanthology.org/2025.findings-ijcnlp.57"},
+    {"benchmark": "NyayaRAG, facts only", "model": "LLaMA-3.1-8B few-shot", "accuracy": 0.5113, "macro_f1": 0.5068, "source": "Nigam et al., NyayaRAG, arXiv 2508.00709", "url": "https://arxiv.org/abs/2508.00709"}
+  ]
+}

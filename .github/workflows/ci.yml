@@ -1,0 +1,44 @@
+# ExAnte CI: offline tests on every push and PR; on main, redeploy the code to the Hugging Face Space.
+# Repo settings: secret HF_TOKEN (write token of abhishek-1-gglacc, which owns the Space), var HF_SPACE.
+# Model artifacts live in the Space's artifacts/ folder and are not touched by this job.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: pytest -q
+
+  deploy-hf:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.HF_SPACE != ''
+    runs-on: ubuntu-latest
+    concurrency: deploy-hf
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Deploy to Hugging Face Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_SPACE: ${{ vars.HF_SPACE }}
+          DEPLOY_MESSAGE: "Deploy ${{ github.sha }} from GitHub Actions"
+        run: |
+          if [ -z "$HF_TOKEN" ]; then echo "HF_TOKEN secret not set; skipping deploy."; exit 0; fi
+          pip install huggingface_hub python-dotenv
+          python scripts/deploy_space.py --space "$HF_SPACE" --wait

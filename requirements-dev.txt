@@ -1,0 +1,13 @@
+# CI: offline tests only (no model files, no network). torch comes from the CPU wheel index.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.13.0
+transformers==5.27.1
+huggingface_hub
+safetensors
+numpy
+pandas
+pyarrow
+scikit-learn
+scipy
+plotly
+pytest
