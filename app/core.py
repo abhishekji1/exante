@@ -1,7 +1,9 @@
 """ExAnte v2 model service: prediction (two tracks), similar earlier cases, laws, LLM explanation, case lookup, status.
 
-Everything is loaded once from ARTIFACTS_DIR (default ./artifacts, the Kaggle training output). No model is downloaded
-at run time. The LLM is reached only through app.llm_router (ordered fallback, Groq then OpenAI).
+Everything is loaded once from ARTIFACTS_DIR (default ./artifacts, the Kaggle training output). On the Space the folder
+is fetched at start-up from the model repo ARTIFACTS_REPO (pinned to ARTIFACTS_REVISION), because the Space's own storage
+is capped at 1 GB. Nothing is downloaded after start-up. The LLM is reached only through app.llm_router (ordered
+fallback, Groq then OpenAI).
 """
 from __future__ import annotations
 
@@ -12,6 +14,13 @@ import threading
 import time
 from collections import Counter, deque
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+ART = Path(os.environ.get("ARTIFACTS_DIR", ROOT / "artifacts"))
+if os.environ.get("ARTIFACTS_REPO") and not (ART / "eval" / "metrics.json").exists():
+    from huggingface_hub import snapshot_download
+    snapshot_download(os.environ["ARTIFACTS_REPO"], repo_type="model", revision=os.environ.get("ARTIFACTS_REVISION") or None,
+                      local_dir=str(ART))
 
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
 os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
@@ -31,8 +40,6 @@ from app.text_utils import (check_citations, clean, fuse, looks_like_judgment, n
                              unknown_provisions)
 
 APP_VERSION = "2.0.0"
-ROOT = Path(__file__).resolve().parent.parent
-ART = Path(os.environ.get("ARTIFACTS_DIR", ROOT / "artifacts"))
 torch.set_num_threads(int(os.environ.get("TORCH_THREADS", str(min(4, os.cpu_count() or 2)))))
 MIN_CHARS, MAX_CHARS = 80, 200_000
 STARTED = time.time()

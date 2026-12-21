@@ -1,0 +1,132 @@
+[{"stream_name":"stdout","time":9.292257245,"data":"[   0.1 min] input /kaggle/input/datasets/kabhishekk1/exante-v2-prepared gpus 2 ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stdout","time":270.939170332,"data":"[   4.5 min] baseline full {'C': 4, 'dev_macro_f1': 0.6543}\n"}
+,{"stream_name":"stdout","time":460.998151789,"data":"[   7.6 min] baseline facts {'C': 4, 'dev_macro_f1': 0.6415}\n"}
+,{"stream_name":"stdout","time":3359.963421769,"data":"[  56.0 min] worker full exit 0\n"}
+,{"stream_name":"stdout","time":3359.963462985,"data":"n\n"}
+,{"stream_name":"stdout","time":3359.9634682,"data":"[  30.1 min] full ep1 step 3400/5307 loss 0.7861 epoch-eta 5.8 min\n"}
+,{"stream_name":"stdout","time":3359.963472611,"data":"[  30.7 min] full ep1 step 3600/5307 loss 1.0417 epoch-eta 5.2 min\n"}
+,{"stream_name":"stdout","time":3359.963476865,"data":"[  31.3 min] full ep1 step 3800/5307 loss 0.0958 epoch-eta 4.6 min\n"}
+,{"stream_name":"stdout","time":3359.963481114,"data":"[  31.9 min] full ep1 step 4000/5307 loss 0.2564 epoch-eta 4.0 min\n"}
+,{"stream_name":"stdout","time":3359.963485393,"data":"[  32.5 min] full ep1 step 4200/5307 loss 0.1052 epoch-eta 3.4 min\n"}
+,{"stream_name":"stdout","time":3359.963489602,"data":"[  33.1 min] full ep1 step 4400/5307 loss 0.5202 epoch-eta 2.8 min\n"}
+,{"stream_name":"stdout","time":3359.963493814,"data":"[  33.8 min] full ep1 step 4600/5307 loss 1.4914 epoch-eta 2.2 min\n"}
+,{"stream_name":"stdout","time":3359.963497951,"data":"[  34.4 min] full ep1 step 4800/5307 loss 0.1386 epoch-eta 1.5 min\n"}
+,{"stream_name":"stdout","time":3359.963502166,"data":"[  35.0 min] full ep1 step 5000/5307 loss 0.0807 epoch-eta 0.9 min\n"}
+,{"stream_name":"stdout","time":3359.963506631,"data":"[  35.6 min] full ep1 step 5200/5307 loss 0.9649 epoch-eta 0.3 min\n"}
+,{"stream_name":"stdout","time":3359.963511169,"data":"[  36.4 min] full epoch 1 dev {'epoch': 1, 'dev_macro_f1': 0.7764, 'dev_accuracy': 0.7815, 'minutes': 16.7}\n"}
+,{"stream_name":"stdout","time":3359.963515453,"data":"[  36.5 min] full ep2 step 0/5307 loss 0.0490 epoch-eta 8.6 min\n"}
+,{"stream_name":"stdout","time":3359.963519626,"data":"[  37.1 min] full ep2 step 200/5307 loss 0.4732 epoch-eta 15.6 min\n"}
+,{"stream_name":"stdout","time":3359.96352377,"data":"[  37.7 min] full ep2 step 400/5307 loss 0.4262 epoch-eta 15.0 min\n"}
+,{"stream_name":"stdout","time":3359.963527909,"data":"[  38.3 min] full ep2 step 600/5307 loss 0.3086 epoch-eta 14.4 min\n"}
+,{"stream_name":"stdout","time":3359.963532022,"data":"[  38.9 min] full ep2 step 800/5307 loss 0.0328 epoch-eta 13.7 min\n"}
+,{"stream_name":"stdout","time":3359.963536134,"data":"[  39.5 min] full ep2 step 1000/5307 loss 0.1863 epoch-eta 13.1 min\n"}
+,{"stream_name":"stdout","time":3359.963540263,"data":"[  40.1 min] full ep2 step 1200/5307 loss 0.2417 epoch-eta 12.5 min\n"}
+,{"stream_name":"stdout","time":3359.963544496,"data":"[  40.7 min] full ep2 step 1400/5307 loss 0.0991 epoch-eta 11.9 min\n"}
+,{"stream_name":"stdout","time":3359.963548642,"data":"[  41.3 min] full ep2 step 1600/5307 loss 0.3335 epoch-eta 11.3 min\n"}
+,{"stream_name":"stdout","time":3359.963552834,"data":"[  42.0 min] full ep2 step 1800/5307 loss 1.7656 epoch-eta 10.6 min\n"}
+,{"stream_name":"stdout","time":3359.96355689,"data":"[  42.6 min] full ep2 step 2000/5307 loss 0.0787 epoch-eta 10.0 min\n"}
+,{"stream_name":"stdout","time":3359.963561019,"data":"[  43.2 min] full ep2 step 2200/5307 loss 0.6062 epoch-eta 9.4 min\n"}
+,{"stream_name":"stdout","time":3359.963565143,"data":"[  43.8 min] full ep2 step 2400/5307 loss 0.6435 epoch-eta 8.8 min\n"}
+,{"stream_name":"stdout","time":3359.963569238,"data":"[  44.4 min] full ep2 step 2600/5307 loss 0.0962 epoch-eta 8.2 min\n"}
+,{"stream_name":"stdout","time":3359.963573396,"data":"[  45.0 min] full ep2 step 2800/5307 loss 0.6886 epoch-eta 7.6 min\n"}
+,{"stream_name":"stdout","time":3359.963592138,"data":"[  45.6 min] full ep2 step 3000/5307 loss 0.0497 epoch-eta 7.0 min\n"}
+,{"stream_name":"stdout","time":3359.963595773,"data":"[  46.2 min] full ep2 step 3200/5307 loss 0.4267 epoch-eta 6.4 min\n"}
+,{"stream_name":"stdout","time":3359.963599114,"data":"[  46.8 min] full ep2 step 3400/5307 loss 0.3773 epoch-eta 5.8 min\n"}
+,{"stream_name":"stdout","time":3359.963604019,"data":"[  47.4 min] full ep2 step 3600/5307 loss 0.0413 epoch-eta 5.2 min\n"}
+,{"stream_name":"stdout","time":3359.963607329,"data":"[  48.0 min] full ep2 step 3800/5307 loss 0.1390 epoch-eta 4.6 min\n"}
+,{"stream_name":"stdout","time":3359.963610608,"data":"[  48.6 min] full ep2 step 4000/5307 loss 0.7435 epoch-eta 4.0 min\n"}
+,{"stream_name":"stdout","time":3359.963613935,"data":"[  49.2 min] full ep2 step 4200/5307 loss 1.3040 epoch-eta 3.4 min\n"}
+,{"stream_name":"stdout","time":3359.963617238,"data":"[  49.8 min] full ep2 step 4400/5307 loss 0.2906 epoch-eta 2.8 min\n"}
+,{"stream_name":"stdout","time":3359.963620513,"data":"[  50.5 min] full ep2 step 4600/5307 loss 0.0384 epoch-eta 2.1 min\n"}
+,{"stream_name":"stdout","time":3359.963623801,"data":"[  51.1 min] full ep2 step 4800/5307 loss 0.5763 epoch-eta 1.5 min\n"}
+,{"stream_name":"stdout","time":3359.963627121,"data":"[  51.7 min] full ep2 step 5000/5307 loss 0.0764 epoch-eta 0.9 min\n"}
+,{"stream_name":"stdout","time":3359.963630428,"data":"[  52.3 min] full ep2 step 5200/5307 loss 0.6309 epoch-eta 0.3 min\n"}
+,{"stream_name":"stdout","time":3359.963633797,"data":"[  53.1 min] full epoch 2 dev {'epoch': 2, 'dev_macro_f1': 0.7997, 'dev_accuracy': 0.8007, 'minutes': 16.6}\n"}
+,{"stream_name":"stdout","time":3359.963637318,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (571 \u003e 512). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":3359.963642789,"data":"[  55.8 min] full done; best dev macro-F1 0.7997 T 1.6715701818466187 abstain below 0.6656205058097839\n"}
+,{"stream_name":"stdout","time":3359.963646175,"data":"\n"}
+,{"stream_name":"stdout","time":3893.329872269,"data":"[  64.9 min] worker facts exit 0\n"}
+,{"stream_name":"stdout","time":3893.329911146,"data":"512 epoch-eta 10.3 min\n"}
+,{"stream_name":"stdout","time":3893.32991663,"data":"[  33.0 min] facts ep1 step 2600/5017 loss 0.5472 epoch-eta 9.6 min\n"}
+,{"stream_name":"stdout","time":3893.329921083,"data":"[  33.8 min] facts ep1 step 2800/5017 loss 0.2616 epoch-eta 8.8 min\n"}
+,{"stream_name":"stdout","time":3893.329925347,"data":"[  34.6 min] facts ep1 step 3000/5017 loss 0.4723 epoch-eta 8.0 min\n"}
+,{"stream_name":"stdout","time":3893.329929805,"data":"[  35.4 min] facts ep1 step 3200/5017 loss 1.0831 epoch-eta 7.2 min\n"}
+,{"stream_name":"stdout","time":3893.329933963,"data":"[  36.2 min] facts ep1 step 3400/5017 loss 0.9037 epoch-eta 6.4 min\n"}
+,{"stream_name":"stdout","time":3893.32993811,"data":"[  37.0 min] facts ep1 step 3600/5017 loss 0.6078 epoch-eta 5.6 min\n"}
+,{"stream_name":"stdout","time":3893.329942221,"data":"[  37.8 min] facts ep1 step 3800/5017 loss 0.5324 epoch-eta 4.8 min\n"}
+,{"stream_name":"stdout","time":3893.329946304,"data":"[  38.6 min] facts ep1 step 4000/5017 loss 0.9306 epoch-eta 4.0 min\n"}
+,{"stream_name":"stdout","time":3893.329950348,"data":"[  39.4 min] facts ep1 step 4200/5017 loss 0.7388 epoch-eta 3.2 min\n"}
+,{"stream_name":"stdout","time":3893.329973151,"data":"[  40.2 min] facts ep1 step 4400/5017 loss 0.3028 epoch-eta 2.4 min\n"}
+,{"stream_name":"stdout","time":3893.329978899,"data":"[  41.0 min] facts ep1 step 4600/5017 loss 0.5954 epoch-eta 1.7 min\n"}
+,{"stream_name":"stdout","time":3893.329995829,"data":"[  41.8 min] facts ep1 step 4800/5017 loss 0.5662 epoch-eta 0.9 min\n"}
+,{"stream_name":"stdout","time":3893.33000037,"data":"[  42.6 min] facts ep1 step 5000/5017 loss 0.3476 epoch-eta 0.1 min\n"}
+,{"stream_name":"stdout","time":3893.330003785,"data":"[  43.1 min] facts epoch 1 dev {'epoch': 1, 'dev_macro_f1': 0.6816, 'dev_accuracy': 0.7215, 'minutes': 20.4}\n"}
+,{"stream_name":"stdout","time":3893.330007293,"data":"[  43.2 min] facts ep2 step 0/5017 loss 0.3225 epoch-eta 11.1 min\n"}
+,{"stream_name":"stdout","time":3893.330010594,"data":"[  44.0 min] facts ep2 step 200/5017 loss 0.5003 epoch-eta 19.3 min\n"}
+,{"stream_name":"stdout","time":3893.33001389,"data":"[  44.8 min] facts ep2 step 400/5017 loss 0.4358 epoch-eta 18.4 min\n"}
+,{"stream_name":"stdout","time":3893.330017316,"data":"[  45.5 min] facts ep2 step 600/5017 loss 0.3084 epoch-eta 17.5 min\n"}
+,{"stream_name":"stdout","time":3893.33002054,"data":"[  46.3 min] facts ep2 step 800/5017 loss 0.2892 epoch-eta 16.7 min\n"}
+,{"stream_name":"stdout","time":3893.330023846,"data":"[  47.1 min] facts ep2 step 1000/5017 loss 0.2472 epoch-eta 16.0 min\n"}
+,{"stream_name":"stdout","time":3893.330027135,"data":"[  47.9 min] facts ep2 step 1200/5017 loss 0.3257 epoch-eta 15.2 min\n"}
+,{"stream_name":"stdout","time":3893.330030363,"data":"[  48.7 min] facts ep2 step 1400/5017 loss 0.6095 epoch-eta 14.4 min\n"}
+,{"stream_name":"stdout","time":3893.330033658,"data":"[  49.5 min] facts ep2 step 1600/5017 loss 0.3361 epoch-eta 13.6 min\n"}
+,{"stream_name":"stdout","time":3893.330037092,"data":"[  50.3 min] facts ep2 step 1800/5017 loss 0.5294 epoch-eta 12.8 min\n"}
+,{"stream_name":"stdout","time":3893.330040374,"data":"[  51.1 min] facts ep2 step 2000/5017 loss 0.5296 epoch-eta 12.0 min\n"}
+,{"stream_name":"stdout","time":3893.330045284,"data":"[  51.9 min] facts ep2 step 2200/5017 loss 0.5840 epoch-eta 11.2 min\n"}
+,{"stream_name":"stdout","time":3893.330051861,"data":"[  52.7 min] facts ep2 step 2400/5017 loss 0.9676 epoch-eta 10.4 min\n"}
+,{"stream_name":"stdout","time":3893.330055621,"data":"[  53.5 min] facts ep2 step 2600/5017 loss 0.2772 epoch-eta 9.6 min\n"}
+,{"stream_name":"stdout","time":3893.330072491,"data":"[  54.3 min] facts ep2 step 2800/5017 loss 0.3134 epoch-eta 8.8 min\n"}
+,{"stream_name":"stdout","time":3893.330076643,"data":"[  55.1 min] facts ep2 step 3000/5017 loss 0.4649 epoch-eta 8.0 min\n"}
+,{"stream_name":"stdout","time":3893.330080401,"data":"[  55.8 min] facts ep2 step 3200/5017 loss 0.4696 epoch-eta 7.2 min\n"}
+,{"stream_name":"stdout","time":3893.330084279,"data":"[  56.6 min] facts ep2 step 3400/5017 loss 0.3458 epoch-eta 6.4 min\n"}
+,{"stream_name":"stdout","time":3893.330088122,"data":"[  57.4 min] facts ep2 step 3600/5017 loss 0.4593 epoch-eta 5.6 min\n"}
+,{"stream_name":"stdout","time":3893.330091496,"data":"[  58.2 min] facts ep2 step 3800/5017 loss 0.5388 epoch-eta 4.8 min\n"}
+,{"stream_name":"stdout","time":3893.330094772,"data":"[  59.0 min] facts ep2 step 4000/5017 loss 0.5084 epoch-eta 4.0 min\n"}
+,{"stream_name":"stdout","time":3893.330097958,"data":"[  59.8 min] facts ep2 step 4200/5017 loss 0.3383 epoch-eta 3.2 min\n"}
+,{"stream_name":"stdout","time":3893.330101171,"data":"[  60.6 min] facts ep2 step 4400/5017 loss 0.3063 epoch-eta 2.4 min\n"}
+,{"stream_name":"stdout","time":3893.330104386,"data":"[  61.4 min] facts ep2 step 4600/5017 loss 0.1859 epoch-eta 1.7 min\n"}
+,{"stream_name":"stdout","time":3893.330107595,"data":"[  62.2 min] facts ep2 step 4800/5017 loss 0.2351 epoch-eta 0.9 min\n"}
+,{"stream_name":"stdout","time":3893.33011091,"data":"[  63.0 min] facts ep2 step 5000/5017 loss 0.3882 epoch-eta 0.1 min\n"}
+,{"stream_name":"stdout","time":3893.33011788,"data":"[  63.5 min] facts epoch 2 dev {'epoch': 2, 'dev_macro_f1': 0.6942, 'dev_accuracy': 0.7267, 'minutes': 20.3}\n"}
+,{"stream_name":"stdout","time":3893.330121447,"data":"[  64.7 min] facts done; best dev macro-F1 0.6942 T 1.8408650159835815 abstain below 0.5836181640625\n"}
+,{"stream_name":"stdout","time":3893.33012485,"data":"\n"}
+,{"stream_name":"stderr","time":3898.605471851,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":3902.827013098,"data":"\rFetching 6 files:  17%|█▋        | 1/6 [00:00\u003c00:03,  1.41it/s]\rFetching 6 files:  83%|████████▎ | 5/6 [00:01\u003c00:00,  3.28it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:04\u003c00:00,  1.12it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:04\u003c00:00,  1.35it/s]\n"}
+,{"stream_name":"stderr","time":3903.46711337,"data":"\rLoading weights:   0%|          | 0/201 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 201/201 [00:00\u003c00:00, 2757.42it/s]\n"}
+,{"stream_name":"stderr","time":3932.008395775,"data":"\rFetching 6 files:   0%|          | 0/6 [00:00\u003c?, ?it/s]\rFetching 6 files:  17%|█▋        | 1/6 [00:00\u003c00:01,  3.93it/s]\rFetching 6 files:  83%|████████▎ | 5/6 [00:01\u003c00:00,  2.49it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:02\u003c00:00,  2.68it/s]\rFetching 6 files: 100%|██████████| 6/6 [00:02\u003c00:00,  2.67it/s]\n"}
+,{"stream_name":"stderr","time":3932.175601799,"data":"\rLoading weights:   0%|          | 0/199 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 199/199 [00:00\u003c00:00, 2710.57it/s]\n"}
+,{"stream_name":"stdout","time":4104.047594556,"data":"[  68.4 min] index (46578, 384) (46578, 49516)\n"}
+,{"stream_name":"stdout","time":4146.813814329,"data":"[  69.1 min] summary written\n"}
+,{"stream_name":"stdout","time":4146.813846973,"data":"[  69.1 min] firac_2024       Majority class                             acc 0.7485 mF1 0.4281 auc 0.5\n"}
+,{"stream_name":"stdout","time":4146.813853583,"data":"[  69.1 min] firac_2024       TF-IDF + LogReg (facts)                    acc 0.7279 mF1 0.6147 auc 0.699\n"}
+,{"stream_name":"stdout","time":4146.813858636,"data":"[  69.1 min] firac_2024       v1 InLegalBERT last-512 (deployed)         acc 0.7382 mF1 0.4827 auc 0.5694\n"}
+,{"stream_name":"stdout","time":4146.813863495,"data":"[  69.1 min] firac_2024       v2 facts                                   acc 0.7928 mF1 0.7166 auc 0.8073\n"}
+,{"stream_name":"stdout","time":4146.813874496,"data":"[  69.1 min] firac_2024       v2 full                                    acc 0.7168 mF1 0.5485 auc 0.6144\n"}
+,{"stream_name":"stdout","time":4146.813879306,"data":"[  69.1 min] nyayafacts_gold  Majority class                             acc 0.4869 mF1 0.3275 auc 0.5\n"}
+,{"stream_name":"stdout","time":4146.813884486,"data":"[  69.1 min] nyayafacts_gold  TF-IDF + LogReg (facts)                    acc 0.6119 mF1 0.6118 auc 0.6622\n"}
+,{"stream_name":"stdout","time":4146.81389026,"data":"[  69.1 min] nyayafacts_gold  v1 InLegalBERT last-512 (deployed)         acc 0.5647 mF1 0.5394 auc 0.6311\n"}
+,{"stream_name":"stdout","time":4146.813895096,"data":"[  69.1 min] nyayafacts_gold  v2 facts                                   acc 0.5966 mF1 0.5949 auc 0.6459\n"}
+,{"stream_name":"stdout","time":4146.814820585,"data":"[  69.1 min] nyayafacts_gold  v2 full                                    acc 0.5809 mF1 0.5768 auc 0.6278\n"}
+,{"stream_name":"stdout","time":4146.814843598,"data":"[  69.1 min] predex_test      Majority class                             acc 0.4941 mF1 0.3307 auc 0.5\n"}
+,{"stream_name":"stdout","time":4146.814861288,"data":"[  69.1 min] predex_test      TF-IDF + LogReg (full)                     acc 0.6490 mF1 0.6489 auc 0.7149\n"}
+,{"stream_name":"stdout","time":4146.814865681,"data":"[  69.1 min] predex_test      v1 InLegalBERT last-512 (deployed)         acc 0.7624 mF1 0.7624 auc 0.8452\n"}
+,{"stream_name":"stdout","time":4146.814869784,"data":"[  69.1 min] predex_test      v1 TF-IDF + Linear SVM                     acc 0.6726 mF1 0.6715 auc 0.7333\n"}
+,{"stream_name":"stdout","time":4146.814873404,"data":"[  69.1 min] predex_test      v1 TF-IDF + Logistic Regression            acc 0.6691 mF1 0.6690 auc 0.7344\n"}
+,{"stream_name":"stdout","time":4146.814876874,"data":"[  69.1 min] predex_test      v1 TF-IDF + Naive Bayes                    acc 0.6072 mF1 0.6071 auc 0.6451\n"}
+,{"stream_name":"stdout","time":4146.814880345,"data":"[  69.1 min] predex_test      v2 full                                    acc 0.7828 mF1 0.7828 auc 0.8708\n"}
+,{"stream_name":"stdout","time":4146.814883778,"data":"[  69.1 min] predex_test_clean Majority class                             acc 0.4906 mF1 0.3291 auc 0.5\n"}
+,{"stream_name":"stdout","time":4146.814887497,"data":"[  69.1 min] predex_test_clean TF-IDF + LogReg (full)                     acc 0.6483 mF1 0.6483 auc 0.7132\n"}
+,{"stream_name":"stdout","time":4146.814890958,"data":"[  69.1 min] predex_test_clean v1 InLegalBERT last-512 (deployed)         acc 0.7596 mF1 0.7595 auc 0.842\n"}
+,{"stream_name":"stdout","time":4146.81489442,"data":"[  69.1 min] predex_test_clean v1 TF-IDF + Linear SVM                     acc 0.6596 mF1 0.6585 auc 0.716\n"}
+,{"stream_name":"stdout","time":4146.81489835,"data":"[  69.1 min] predex_test_clean v1 TF-IDF + Logistic Regression            acc 0.6562 mF1 0.6562 auc 0.7178\n"}
+,{"stream_name":"stdout","time":4146.814901833,"data":"[  69.1 min] predex_test_clean v1 TF-IDF + Naive Bayes                    acc 0.6037 mF1 0.6035 auc 0.6397\n"}
+,{"stream_name":"stdout","time":4146.814905363,"data":"[  69.1 min] predex_test_clean v2 full                                    acc 0.7816 mF1 0.7816 auc 0.8701\n"}
+,{"stream_name":"stdout","time":4146.814915585,"data":"[  69.1 min] {\"v2_full_vs_v1_on_predex_test\": {\"cases\": 2795, \"b_right_a_wrong\": 227, \"a_right_b_wrong\": 170, \"p_value\": 0.004883}, \"v2_full_vs_v1_on_predex_test_clean\": {\"cases\": 2670, \"b_right_a_wrong\": 218, \"a_right_b_wrong\": 159, \"p_value\": 0.002768}, \"leakage_gap_same_cases\": {\"cases\": 2288, \"full_judgment\": {\"n\": 2288, \"positive_share\": 0.4869, \"accuracy\": 0.7937, \"balanced_accuracy\": 0.7939, \"precision_macro\": 0.7937, \"recall_macro\": 0.7939, \"macro_f1\": 0.7937, \"macro_f1_ci95\": [0.7768439214567626, 0.8081100214260363], \"recall_rejected\": 0.7862, \"recall_accepted\": 0.8016, \"mcc\": 0.5876, \"roc_auc\": 0.8799, \"brier\": 0.1416, \"ece\": 0.0322}, \"facts_only\": {\"n\": 2288, \"positive_share\": 0.4869, \"accuracy\": 0.5966, \"balanced_accuracy\": 0.5953, \"precision_macro\": 0.5963, \"recall_macro\": 0.5953, \"macro_f1\": 0.5949, \"macro_f1_ci95\": [0.5758348192780813, 0.6138363986998351], \"recall_rejected\": 0.6448, \"recall_accepted\": 0.5458, \"mcc\": 0.1916, \"roc_auc\": 0.6459, \"brier\": 0.2337, \"ece\": 0.0438}}}\n"}
+,{"stream_name":"stdout","time":4146.816159407,"data":"[  69.1 min] ALL DONE\n"}
+,{"stream_name":"stderr","time":4150.185221466,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4150.185251329,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4150.372179016,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4150.372213807,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":4151.110049914,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":4152.115639036,"data":"[NbConvertApp] Writing 429590 bytes to __results__.html\n"}
+]
