@@ -1,0 +1,19 @@
+{
+ "measured": "2026-12-21 01:43 UTC",
+ "machine": "local Windows 11, 8 CPUs",
+ "load_s": 43.0,
+ "full_model_ms": [
+  3038,
+  3197
+ ],
+ "facts_model_ms": [
+  721,
+  1081
+ ],
+ "similar_ms": [
+  397,
+  691
+ ],
+ "rss_mb": 1218,
+ "threads": 4
+}

@@ -9,12 +9,13 @@ Owner decisions (2026-12-21 intake): architecture = ExAnte v2 rework; deploy = u
 | T1 | Research: papers, datasets, models | research analyst (subagent) | - | complete | docs/pdf-source/BLUEPRINT.md section 5 | subagent brief 2026-12-21 |
 | T2 | Data audit: PredEx, NyayaFacts, FIRAC-APPEALS, NyayaRAG | data auditor | T1 | complete | this file, Data audit | NyayaFacts train_multi contains all test+dev rows (verified) |
 | T3 | Build prepared dataset (splits frozen, dedup, laws, case types) | data engineer | T2 | complete | training/build_data.py, prepared/ | prepared/audit.json: leak checks 0 text / 0 names |
-| T4 | Kaggle training: chunked full-judgment model, facts model, baselines, index | ML engineer | T3 | running | training/train_kaggle.py; .omni/kaggle/ | local smoke run ALL DONE in 14.9 min (smoke.log, 00:55); dataset kabhishekk1/exante-v2-prepared; kernel kabhishekk1/exante-v2-training |
-| T5 | App rework: core service, dashboard, Predict, Lookup, About, Metrics & Status | app engineer | T3 (mock), T4 | review | app/, gradio_app.py | runs on smoke artifacts; HTTP predict (judgment + description), search, status checked 2026-12-21 02:50; fixed explanation contradicting the headline and Articles > 395 |
-| T6 | Tests (offline) + local run + HTTP checks | builder | T5 | running | tests/ | 35 offline tests pass; re-run HTTP checks on the real artifacts after T4 |
-| T7 | Independent review pass | reviewer (subagent) | T6 | pending | | |
-| T8 | Deploy Space, GitHub repo, CI | deployer | T7 | running | github.com/abhishekji1/exante (private) | CI run 50680607453 green (test job); deploy job off until HF_SPACE var is set after the artifacts upload |
-| T9 | Docs: DOCUMENTATION.md/.docx + Documentations/ PDFs | writer | T8 | pending | | |
+| T4 | Kaggle training: chunked full-judgment model, facts model, baselines, index | ML engineer | T3 | complete | .omni/kaggle/output_v2/out; HF model repo abhishek-1-gglacc/exante-v2-artifacts rev 1e22f24 | kernel version 2 (after dedup fix): 69.1 min on 2x T4; PredEx 0.7828 (v1 0.7624, McNemar p=0.0049), clean 0.7816, FIRAC 0.7166, NyayaFacts 0.5949 |
+| T5 | App rework: core service, dashboard, Predict, Lookup, About, Metrics & Status | app engineer | T3, T4 | complete | app/, gradio_app.py | serving vs training max diff 0.0004; all review findings fixed and re-tested over HTTP |
+| T6 | Tests (offline) + local run + HTTP checks | builder | T5 | complete | tests/, docs/pdf-source/samples_local.md | 41 offline tests pass; 8/8 samples local; local load to 50 users 78.7 req/s p95 902 ms 0 errors |
+| T7 | Independent review pass | reviewer (subagent) | T6 | complete | review findings in transcript; fixes in commits | 12 findings (2 critical: A3 duplicates, self-retrieval) all fixed; self-retrieval 0/40 after fingerprints |
+| T8 | Deploy Space, GitHub repo, CI | deployer | T7 | partial | https://huggingface.co/spaces/abhishek-1-gglacc/exante; github.com/abhishekji1/exante (private) | Space RUNNING v2, 8/8 live samples pass, p50 3.1 s; CI run 50708680929 green; deploy-hf job waits for HF_TOKEN secret + HF_SPACE variable (secret store denied by host policy) |
+| T9 | Docs: DOCUMENTATION.md/.docx + Documentations/ PDFs + Description pack | writer | T8 | complete | docs/, Documentations/, D:/Projects/Project Implementations/Description/ExAnte_Description | v2.0.0 built 2026-12-21; pages rendered and checked |
+| T10 | README showcase: demo recording, hero GIF, README, repo metadata, live-check, release | showcase | T9 | running | README.md, docs/media/ | |
 
 ## Data audit (verified 2026-12-21)
 - PredEx (`L-NLProc/PredEx`, Apache-2.0): 12,178 train + 3,044 test rows; deployed v1 split = 10,791 / 1,199 / 2,795 after dedup

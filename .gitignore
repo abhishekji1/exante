@@ -17,3 +17,4 @@ smoke.log
 Description/
 .description/
 .omni/kaggle/kernel/*.py
+data/app.pid

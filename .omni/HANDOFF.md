@@ -1,21 +1,14 @@
 # ExAnte v2 handoff (resume from here)
 
-Updated 2026-12-21 02:35 (session resumed after a usage-limit stop).
+Updated 2026-12-21 (v2.0.0 live; docs built).
 
-- State: LEDGER.md is the source of truth for task status.
-- T4 remote ids: Kaggle dataset `kabhishekk1/exante-v2-prepared` (private, flattened copy of prepared/ with
-  v1/ files as `v1__*.csv` and code/exante_model.py at the top level), kernel `kabhishekk1/exante-v2-training`
-  (script, GPU T4 x2, internet on). Kernel folder: .omni/kaggle/kernel/.
-- Check: `kaggle kernels status kabhishekk1/exante-v2-training`
-- Fetch: `kaggle kernels output kabhishekk1/exante-v2-training -p .omni/kaggle/output`; that gives out/ (models, index, eval/metrics.json).
-- Next after T4: assemble Space artifacts from the output, finish T5 (app), T6 tests, T7 review, T8 deploy to
-  abhishek-1-gglacc/exante (public, in place), T9 docs.
-
-## Deploy plan (after T4)
-1. Fetch kernel output to .omni/kaggle/output; check metrics.json (A1, A2) and pin scikit-learn in requirements.txt to
-   metrics.json env.sklearn (the joblib pickles must load).
-2. Local run with ARTIFACTS_DIR=.omni/kaggle/output/out, HTTP checks, independent review (T7).
-3. Upload out/ to the Space as artifacts/ (one-off, large files), then deploy code with scripts/deploy_space.py
-   (card deploy/hf/README.md, app_file gradio_app.py). Keep v1 final/ in the Space (the trainer reads it).
-4. Set GitHub secret HF_TOKEN + var HF_SPACE=abhishek-1-gglacc/exante, push, confirm deploy job green.
+- State: LEDGER.md is the source of truth. T1-T7 and T9 complete; T8 partial (CI deploy secret); T10 README showcase running.
+- Live: https://huggingface.co/spaces/abhishek-1-gglacc/exante (RUNNING, v2). Artifacts: HF model repo
+  abhishek-1-gglacc/exante-v2-artifacts, pinned by Space variable ARTIFACTS_REVISION=1e22f24f383e4ddb1c6e4b7cace9e677358b7e2d.
+- Final training output: .omni/kaggle/output_v2/out (gitignored). .omni/kaggle/output/ is run 1 (leaky), reference only.
+- Code deploy: `python scripts/deploy_space.py` (allow-list). New artifacts: upload to the model repo, then update ARTIFACTS_REVISION.
+- Open: (1) GitHub secret HF_TOKEN + variable HF_SPACE=abhishek-1-gglacc/exante not set (host policy denied the
+  agent storing the token; the owner sets them), so the CI deploy-hf job is skipped. (2) OpenAI key has no credit (third LLM fallback).
+- Docs: `scripts/build_docx.py`, `scripts/build_pdf.py`, `scripts/build_description.py` (pack goes to
+  D:/Projects/Project Implementations/Description/ExAnte_Description, never into Git).
 - Local test port: 7877 (7861 belongs to another project's session; do not stop PID 25860).

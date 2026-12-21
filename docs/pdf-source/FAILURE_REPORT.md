@@ -1,71 +1,63 @@
 ---
 doc: Project Failure Report
 order: 0
-title: <Project name>
-subtitle: <What failed, in one line>
-version: 0.1.0
-date: <YYYY-MM-DD>
-author: <Owner name>
-status: failed
+title: ExAnte
+subtitle: What is not finished in the v2 run, why, and how to finish it
+version: 2.0.0
+date: 2026-12-21
+author: K Abhishek
+status: partial
 ---
 
 # 1. Summary
-| Item | Value |
-|---|---|
-| Requested | <the owner's request, one or two lines> |
-| Outcome | <failed / partially completed> |
-| Failed at | <phase: intake, build, test, local run, deploy, CI, live verification, training> |
-| What works now | <for example "the app runs locally and passes 24 tests; the HF deploy did not start"> |
-| Resources left running | <none, or each one and whether it can cost money; see section 6> |
-| Money spent | <$0, or the amount and on what> |
-| To finish | <the one thing most needed, for example "a token with write access to the Space owner's account"> |
+ExAnte v2 is built, retrained, deployed and verified on the live Space. Two items are not finished:
+
+| Item | State | Owner action needed |
+|---|---|---|
+| CI deploy job (GitHub Actions redeploys the Space on each push to main) | not enabled | approve storing the HF write token as the GitHub secret HF_TOKEN |
+| OpenAI fallback for the AI text | no credit on the account | add credit, or add another provider |
 
 > [!LAYMAN]
-> <What went wrong in plain words, for example: "The app is built and works on this computer, but the hosting service refused to start it because the free plan does not allow this kind of app.">
+> The shop is open and serving. Two back-office jobs are waiting for the owner's signature: letting the delivery robot (CI) restock the shop by itself, and topping up the spare AI helper's account.
 
-# 2. What was attempted
-| Step | Result | Evidence |
-|---|---|---|
-| <Preflight and intake> | <done> | <mode, tier> |
-| <Build and tests> | <24 passed> | <pytest output, YYYY-MM-DD> |
-| <Deploy to HF Space> | <failed> | <error excerpt, log path> |
+# 2. What was requested
+Improve and re-host ExAnte after reviewing papers and better alternatives, with the metrics in the last tab, end to end including CI/CD.
 
-# 3. The failure
-**Where:** <command, file, service, step>
+# 3. Phase that is incomplete: CI/CD deploy
+- **What happened:** storing the Space owner's Hugging Face token as the GitHub repository secret `HF_TOKEN` was refused by the Claude Code permission check during the run (it copies a full-access credential to a third party).
+- **Effect:** CI runs the 41 offline tests on every push (green, run 50708680929); the `deploy-hf` job is skipped because the `HF_SPACE` variable and `HF_TOKEN` secret are not set. Deployments so far were made from the owner's PC with `scripts/deploy_space.py`.
+- **Fix attempts:** none, by design: a refused permission is not worked around.
+- **To finish (recommended: a fine-grained token):**
+  1. Create a fine-grained token at https://huggingface.co/settings/tokens with write access to the Space abhishek-1-gglacc/exante only.
+  2. `gh secret set HF_TOKEN -R abhishekji1/exante` and paste it when asked.
+  3. `gh variable set HF_SPACE -R abhishekji1/exante --body abhishek-1-gglacc/exante`
+  4. Push any commit to main and check that the `deploy-hf` job turns green.
 
-**Error (excerpt, secrets removed):**
-
-```
-<the exact error lines>
-```
-
-**Root cause:** <the confirmed cause, with evidence. If it is not confirmed, write "Suspected:" and say what would confirm it.>
-
-# 4. Attempts to fix it
-| Attempt | Change | Result |
-|---|---|---|
-| 1 | <what was changed> | <same error / different error> |
-
-<Retries stop after three per distinct failure, or earlier when nothing changes between attempts.>
+# 4. OpenAI fallback has no credit
+- **Error:** HTTP 429 `insufficient_quota` / `credit_balance_exhausted` from https://api.openai.com/v1/chat/completions (checked 2026-12-21 with LLM_2_OpenAI_API_KEY).
+- **Effect:** when both Groq models reach their free daily limit (100 requests each), predictions still work, but without the rewrite and the explanation.
+- **To finish:** add credit at https://platform.openai.com/settings/organization/billing/, or add a third key `LLM_3_<Name>_API_KEY` as a Space secret (the router picks it up by name).
 
 # 5. What is usable now
-- <partial deliverables with paths and how to run them>
-- <documents generated: Project Blueprint (status failed), others if the app runs>
+Everything else: the live Space (v2.0.0), both models, search, dashboard, Metrics & Status, the artifacts repo, the private GitHub repo with green tests, and this documentation.
 
-# 6. Resources created and their state
-| Resource | Account (key name) | State | Can cost money | Stop or delete with |
-|---|---|---|---|---|
-
-# 7. What is needed to finish
-| Option | What the owner does | What OmniAgent then does | Cost |
+# 6. Resources created
+| Resource | State | Cost | Tear-down |
 |---|---|---|---|
-| <recommended> | <one concrete step> | <deploy again and verify> | <$0> |
+| HF model repo abhishek-1-gglacc/exante-v2-artifacts (public) | in use by the Space | free | `hf repos delete abhishek-1-gglacc/exante-v2-artifacts` |
+| HF Space variables ARTIFACTS_REPO, ARTIFACTS_REVISION; secrets LLM_1_Groq_API_KEY, LLM_2_OpenAI_API_KEY | set | free | Space Settings |
+| Kaggle dataset kabhishekk1/exante-v2-prepared and notebook exante-v2-training (private) | complete | free | Kaggle web pages |
+| GitHub repo abhishekji1/exante (private) | active | free | `gh repo delete abhishekji1/exante` |
 
-# 8. How to resume
-<For example: "Say RESUME in this project folder" or "/omni-agent:omni-agent DEPLOY ./app after adding HF_TOKEN_2". Name the state files: LEDGER.md, .omni/HANDOFF.md.>
+No money was spent.
 
-# 9. Lessons
-- <what to check earlier next time, so this failure is caught at intake>
+# 7. How to resume
+Ask for `RESUME` in the project folder `ExAnte/exante`: the state is in `LEDGER.md` and `.omni/HANDOFF.md`.
 
-# 10. Resolution
-<Empty while the project is failed. When a later run succeeds, set status: resolved in the front matter and write here what fixed it, the version and the date.>
+# 8. Lessons
+- Ask at intake whether a deploy token may be stored in GitHub, and suggest a fine-grained token then.
+- Check provider credit (a one-token call) at intake, not only that the key exists.
+- Check the Space's storage cap before planning to keep large artifacts in the Space.
+
+# 9. Resolution
+Not resolved yet.

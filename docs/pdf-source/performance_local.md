@@ -34,232 +34,33 @@ Endpoint `/config` (App config (Gradio)), 15 s per step. A step passes when p95 
 
 **ExAnte v2 (all models, all test sets)**: `docs/pdf-source/eval_summary.json` (PredEx test 2,795 (and clean 2,670), FIRAC 2024-26 1,356, NyayaFacts gold 2,288; dataset kabhishekk1/exante-v2-prepared v2, file dated 2026-12-21)
 
-| Metric | Value |
-|---|---|
-| tests.firac_2024.models.Majority class.n | 1,356 |
-| tests.firac_2024.models.Majority class.accuracy | 0.7485 |
-| tests.firac_2024.models.Majority class.macro_f1 | 0.4281 |
-| tests.firac_2024.models.Majority class.balanced_accuracy | 0.5 |
-| tests.firac_2024.models.Majority class.mcc | 0 |
-| tests.firac_2024.models.Majority class.roc_auc | 0.5 |
-| tests.firac_2024.models.Majority class.ece | 0.2515 |
-| tests.firac_2024.models.Majority class.recall_accepted | 1 |
-| tests.firac_2024.models.Majority class.recall_rejected | 0 |
-| tests.firac_2024.models.TF-IDF + LogReg (facts).n | 1,356 |
-| tests.firac_2024.models.TF-IDF + LogReg (facts).accuracy | 0.7279 |
-| tests.firac_2024.models.TF-IDF + LogReg (facts).macro_f1 | 0.6147 |
-| tests.firac_2024.models.TF-IDF + LogReg (facts).balanced_accuracy | 0.6089 |
-| tests.firac_2024.models.TF-IDF + LogReg (facts).mcc | 0.2334 |
-| tests.firac_2024.models.TF-IDF + LogReg (facts).roc_auc | 0.699 |
-| tests.firac_2024.models.TF-IDF + LogReg (facts).ece | 0.0318 |
-| tests.firac_2024.models.TF-IDF + LogReg (facts).recall_accepted | 0.8483 |
-| tests.firac_2024.models.TF-IDF + LogReg (facts).recall_rejected | 0.3695 |
-| tests.firac_2024.models.v1 InLegalBERT last-512 (deployed).n | 1,356 |
-| tests.firac_2024.models.v1 InLegalBERT last-512 (deployed).accuracy | 0.7382 |
-| tests.firac_2024.models.v1 InLegalBERT last-512 (deployed).macro_f1 | 0.4827 |
-| tests.firac_2024.models.v1 InLegalBERT last-512 (deployed).balanced_accuracy | 0.5165 |
-| tests.firac_2024.models.v1 InLegalBERT last-512 (deployed).mcc | 0.0684 |
-| tests.firac_2024.models.v1 InLegalBERT last-512 (deployed).roc_auc | 0.5694 |
-| tests.firac_2024.models.v1 InLegalBERT last-512 (deployed).ece | 0.0452 |
-| tests.firac_2024.models.v1 InLegalBERT last-512 (deployed).recall_accepted | 0.9626 |
-| tests.firac_2024.models.v1 InLegalBERT last-512 (deployed).recall_rejected | 0.0704 |
-| tests.firac_2024.models.v2 facts.n | 1,356 |
-| tests.firac_2024.models.v2 facts.accuracy | 0.7928 |
-| tests.firac_2024.models.v2 facts.macro_f1 | 0.7166 |
-| tests.firac_2024.models.v2 facts.balanced_accuracy | 0.7107 |
-| tests.firac_2024.models.v2 facts.mcc | 0.4343 |
-| tests.firac_2024.models.v2 facts.roc_auc | 0.8073 |
-| tests.firac_2024.models.v2 facts.ece | 0.0445 |
-| tests.firac_2024.models.v2 facts.recall_accepted | 0.8759 |
-| tests.firac_2024.models.v2 facts.recall_rejected | 0.5455 |
-| tests.firac_2024.models.v2 full.n | 1,356 |
-| tests.firac_2024.models.v2 full.accuracy | 0.7168 |
-| tests.firac_2024.models.v2 full.macro_f1 | 0.5485 |
-| tests.firac_2024.models.v2 full.balanced_accuracy | 0.5489 |
-| tests.firac_2024.models.v2 full.mcc | 0.1231 |
-| tests.firac_2024.models.v2 full.roc_auc | 0.6144 |
-| tests.firac_2024.models.v2 full.ece | 0.1022 |
-| tests.firac_2024.models.v2 full.recall_accepted | 0.8867 |
-| tests.firac_2024.models.v2 full.recall_rejected | 0.2111 |
-| tests.nyayafacts_gold.models.Majority class.n | 2,288 |
-| tests.nyayafacts_gold.models.Majority class.accuracy | 0.4869 |
-| tests.nyayafacts_gold.models.Majority class.macro_f1 | 0.3275 |
-| tests.nyayafacts_gold.models.Majority class.balanced_accuracy | 0.5 |
-| tests.nyayafacts_gold.models.Majority class.mcc | 0 |
-| tests.nyayafacts_gold.models.Majority class.roc_auc | 0.5 |
-| tests.nyayafacts_gold.models.Majority class.ece | 0.5131 |
-| tests.nyayafacts_gold.models.Majority class.recall_accepted | 1 |
-| tests.nyayafacts_gold.models.Majority class.recall_rejected | 0 |
-| tests.nyayafacts_gold.models.TF-IDF + LogReg (facts).n | 2,288 |
-| tests.nyayafacts_gold.models.TF-IDF + LogReg (facts).accuracy | 0.6119 |
-| tests.nyayafacts_gold.models.TF-IDF + LogReg (facts).macro_f1 | 0.6118 |
-| tests.nyayafacts_gold.models.TF-IDF + LogReg (facts).balanced_accuracy | 0.6119 |
-| tests.nyayafacts_gold.models.TF-IDF + LogReg (facts).mcc | 0.2236 |
-| tests.nyayafacts_gold.models.TF-IDF + LogReg (facts).roc_auc | 0.6622 |
-| tests.nyayafacts_gold.models.TF-IDF + LogReg (facts).ece | 0.0565 |
-| tests.nyayafacts_gold.models.TF-IDF + LogReg (facts).recall_accepted | 0.6104 |
-| tests.nyayafacts_gold.models.TF-IDF + LogReg (facts).recall_rejected | 0.6133 |
-| tests.nyayafacts_gold.models.v1 InLegalBERT last-512 (deployed).n | 2,288 |
-| tests.nyayafacts_gold.models.v1 InLegalBERT last-512 (deployed).accuracy | 0.5647 |
-| tests.nyayafacts_gold.models.v1 InLegalBERT last-512 (deployed).macro_f1 | 0.5394 |
-| tests.nyayafacts_gold.models.v1 InLegalBERT last-512 (deployed).balanced_accuracy | 0.5712 |
-| tests.nyayafacts_gold.models.v1 InLegalBERT last-512 (deployed).mcc | 0.1639 |
-| tests.nyayafacts_gold.models.v1 InLegalBERT last-512 (deployed).roc_auc | 0.6311 |
-| tests.nyayafacts_gold.models.v1 InLegalBERT last-512 (deployed).ece | 0.1163 |
-| tests.nyayafacts_gold.models.v1 InLegalBERT last-512 (deployed).recall_accepted | 0.8205 |
-| tests.nyayafacts_gold.models.v1 InLegalBERT last-512 (deployed).recall_rejected | 0.322 |
-| tests.nyayafacts_gold.models.v2 facts.n | 2,288 |
-| tests.nyayafacts_gold.models.v2 facts.accuracy | 0.5966 |
-| tests.nyayafacts_gold.models.v2 facts.macro_f1 | 0.5949 |
-| tests.nyayafacts_gold.models.v2 facts.balanced_accuracy | 0.5953 |
-| tests.nyayafacts_gold.models.v2 facts.mcc | 0.1916 |
-| tests.nyayafacts_gold.models.v2 facts.roc_auc | 0.6459 |
-| tests.nyayafacts_gold.models.v2 facts.ece | 0.0438 |
-| tests.nyayafacts_gold.models.v2 facts.recall_accepted | 0.5458 |
-| tests.nyayafacts_gold.models.v2 facts.recall_rejected | 0.6448 |
-| tests.nyayafacts_gold.models.v2 full.n | 2,288 |
-| tests.nyayafacts_gold.models.v2 full.accuracy | 0.5809 |
-| tests.nyayafacts_gold.models.v2 full.macro_f1 | 0.5768 |
-| tests.nyayafacts_gold.models.v2 full.balanced_accuracy | 0.5838 |
-| tests.nyayafacts_gold.models.v2 full.mcc | 0.1718 |
-| tests.nyayafacts_gold.models.v2 full.roc_auc | 0.6278 |
-| tests.nyayafacts_gold.models.v2 full.ece | 0.0651 |
-| tests.nyayafacts_gold.models.v2 full.recall_accepted | 0.6966 |
-| tests.nyayafacts_gold.models.v2 full.recall_rejected | 0.471 |
-| tests.predex_test.models.Majority class.n | 2,795 |
-| tests.predex_test.models.Majority class.accuracy | 0.4941 |
-| tests.predex_test.models.Majority class.macro_f1 | 0.3307 |
-| tests.predex_test.models.Majority class.balanced_accuracy | 0.5 |
-| tests.predex_test.models.Majority class.mcc | 0 |
-| tests.predex_test.models.Majority class.roc_auc | 0.5 |
-| tests.predex_test.models.Majority class.ece | 0.5059 |
-| tests.predex_test.models.Majority class.recall_accepted | 1 |
-| tests.predex_test.models.Majority class.recall_rejected | 0 |
-| tests.predex_test.models.TF-IDF + LogReg (full).n | 2,795 |
-| tests.predex_test.models.TF-IDF + LogReg (full).accuracy | 0.649 |
-| tests.predex_test.models.TF-IDF + LogReg (full).macro_f1 | 0.6489 |
-| tests.predex_test.models.TF-IDF + LogReg (full).balanced_accuracy | 0.6493 |
-| tests.predex_test.models.TF-IDF + LogReg (full).mcc | 0.2988 |
-| tests.predex_test.models.TF-IDF + LogReg (full).roc_auc | 0.7149 |
-| tests.predex_test.models.TF-IDF + LogReg (full).ece | 0.0239 |
-| tests.predex_test.models.TF-IDF + LogReg (full).recall_accepted | 0.6727 |
-| tests.predex_test.models.TF-IDF + LogReg (full).recall_rejected | 0.6259 |
-| tests.predex_test.models.v1 InLegalBERT last-512 (deployed).n | 2,795 |
-| tests.predex_test.models.v1 InLegalBERT last-512 (deployed).accuracy | 0.7624 |
-| tests.predex_test.models.v1 InLegalBERT last-512 (deployed).macro_f1 | 0.7624 |
-| tests.predex_test.models.v1 InLegalBERT last-512 (deployed).balanced_accuracy | 0.7624 |
-| tests.predex_test.models.v1 InLegalBERT last-512 (deployed).mcc | 0.5248 |
-| tests.predex_test.models.v1 InLegalBERT last-512 (deployed).roc_auc | 0.8452 |
-| tests.predex_test.models.v1 InLegalBERT last-512 (deployed).ece | 0.0255 |
-| tests.predex_test.models.v1 InLegalBERT last-512 (deployed).recall_accepted | 0.7618 |
-| tests.predex_test.models.v1 InLegalBERT last-512 (deployed).recall_rejected | 0.7631 |
-| tests.predex_test.models.v1 TF-IDF + Linear SVM.n | 2,795 |
-| tests.predex_test.models.v1 TF-IDF + Linear SVM.accuracy | 0.6726 |
-| tests.predex_test.models.v1 TF-IDF + Linear SVM.macro_f1 | 0.6715 |
-| tests.predex_test.models.v1 TF-IDF + Linear SVM.balanced_accuracy | 0.6734 |
-| tests.predex_test.models.v1 TF-IDF + Linear SVM.mcc | 0.3498 |
-| tests.predex_test.models.v1 TF-IDF + Linear SVM.roc_auc | 0.7333 |
-| tests.predex_test.models.v1 TF-IDF + Linear SVM.ece | 0.0308 |
-| tests.predex_test.models.v1 TF-IDF + Linear SVM.recall_accepted | 0.7408 |
-| tests.predex_test.models.v1 TF-IDF + Linear SVM.recall_rejected | 0.6061 |
-| tests.predex_test.models.v1 TF-IDF + Logistic Regression.n | 2,795 |
-| tests.predex_test.models.v1 TF-IDF + Logistic Regression.accuracy | 0.6691 |
-| tests.predex_test.models.v1 TF-IDF + Logistic Regression.macro_f1 | 0.669 |
-| tests.predex_test.models.v1 TF-IDF + Logistic Regression.balanced_accuracy | 0.6693 |
-| tests.predex_test.models.v1 TF-IDF + Logistic Regression.mcc | 0.3387 |
-| tests.predex_test.models.v1 TF-IDF + Logistic Regression.roc_auc | 0.7344 |
-| tests.predex_test.models.v1 TF-IDF + Logistic Regression.ece | 0.0252 |
-| tests.predex_test.models.v1 TF-IDF + Logistic Regression.recall_accepted | 0.6879 |
-| tests.predex_test.models.v1 TF-IDF + Logistic Regression.recall_rejected | 0.6506 |
-| tests.predex_test.models.v1 TF-IDF + Naive Bayes.n | 2,795 |
-| tests.predex_test.models.v1 TF-IDF + Naive Bayes.accuracy | 0.6072 |
-| tests.predex_test.models.v1 TF-IDF + Naive Bayes.macro_f1 | 0.6071 |
-| tests.predex_test.models.v1 TF-IDF + Naive Bayes.balanced_accuracy | 0.6072 |
-| tests.predex_test.models.v1 TF-IDF + Naive Bayes.mcc | 0.2143 |
-| tests.predex_test.models.v1 TF-IDF + Naive Bayes.roc_auc | 0.6451 |
-| tests.predex_test.models.v1 TF-IDF + Naive Bayes.ece | 0.168 |
-| tests.predex_test.models.v1 TF-IDF + Naive Bayes.recall_accepted | 0.6075 |
-| tests.predex_test.models.v1 TF-IDF + Naive Bayes.recall_rejected | 0.6068 |
-| tests.predex_test.models.v2 full.n | 2,795 |
-| tests.predex_test.models.v2 full.accuracy | 0.7828 |
-| tests.predex_test.models.v2 full.macro_f1 | 0.7828 |
-| tests.predex_test.models.v2 full.balanced_accuracy | 0.783 |
-| tests.predex_test.models.v2 full.mcc | 0.566 |
-| tests.predex_test.models.v2 full.roc_auc | 0.8708 |
-| tests.predex_test.models.v2 full.ece | 0.0354 |
-| tests.predex_test.models.v2 full.recall_accepted | 0.7958 |
-| tests.predex_test.models.v2 full.recall_rejected | 0.7702 |
-| tests.predex_test_clean.models.Majority class.n | 2,670 |
-| tests.predex_test_clean.models.Majority class.accuracy | 0.4906 |
-| tests.predex_test_clean.models.Majority class.macro_f1 | 0.3291 |
-| tests.predex_test_clean.models.Majority class.balanced_accuracy | 0.5 |
-| tests.predex_test_clean.models.Majority class.mcc | 0 |
-| tests.predex_test_clean.models.Majority class.roc_auc | 0.5 |
-| tests.predex_test_clean.models.Majority class.ece | 0.5094 |
-| tests.predex_test_clean.models.Majority class.recall_accepted | 1 |
-| tests.predex_test_clean.models.Majority class.recall_rejected | 0 |
-| tests.predex_test_clean.models.TF-IDF + LogReg (full).n | 2,670 |
-| tests.predex_test_clean.models.TF-IDF + LogReg (full).accuracy | 0.6483 |
-| tests.predex_test_clean.models.TF-IDF + LogReg (full).macro_f1 | 0.6483 |
-| tests.predex_test_clean.models.TF-IDF + LogReg (full).balanced_accuracy | 0.6486 |
-| tests.predex_test_clean.models.TF-IDF + LogReg (full).mcc | 0.2973 |
-| tests.predex_test_clean.models.TF-IDF + LogReg (full).roc_auc | 0.7132 |
-| tests.predex_test_clean.models.TF-IDF + LogReg (full).ece | 0.0237 |
-| tests.predex_test_clean.models.TF-IDF + LogReg (full).recall_accepted | 0.6641 |
-| tests.predex_test_clean.models.TF-IDF + LogReg (full).recall_rejected | 0.6331 |
-| tests.predex_test_clean.models.v1 InLegalBERT last-512 (deployed).n | 2,670 |
-| tests.predex_test_clean.models.v1 InLegalBERT last-512 (deployed).accuracy | 0.7596 |
-| tests.predex_test_clean.models.v1 InLegalBERT last-512 (deployed).macro_f1 | 0.7595 |
-| tests.predex_test_clean.models.v1 InLegalBERT last-512 (deployed).balanced_accuracy | 0.7595 |
-| tests.predex_test_clean.models.v1 InLegalBERT last-512 (deployed).mcc | 0.519 |
-| tests.predex_test_clean.models.v1 InLegalBERT last-512 (deployed).roc_auc | 0.842 |
-| tests.predex_test_clean.models.v1 InLegalBERT last-512 (deployed).ece | 0.0263 |
-| tests.predex_test_clean.models.v1 InLegalBERT last-512 (deployed).recall_accepted | 0.7573 |
-| tests.predex_test_clean.models.v1 InLegalBERT last-512 (deployed).recall_rejected | 0.7618 |
-| tests.predex_test_clean.models.v1 TF-IDF + Linear SVM.n | 2,670 |
-| tests.predex_test_clean.models.v1 TF-IDF + Linear SVM.accuracy | 0.6596 |
-| tests.predex_test_clean.models.v1 TF-IDF + Linear SVM.macro_f1 | 0.6585 |
-| tests.predex_test_clean.models.v1 TF-IDF + Linear SVM.balanced_accuracy | 0.6608 |
-| tests.predex_test_clean.models.v1 TF-IDF + Linear SVM.mcc | 0.3243 |
-| tests.predex_test_clean.models.v1 TF-IDF + Linear SVM.roc_auc | 0.716 |
-| tests.predex_test_clean.models.v1 TF-IDF + Linear SVM.ece | 0.0246 |
-| tests.predex_test_clean.models.v1 TF-IDF + Linear SVM.recall_accepted | 0.7282 |
-| tests.predex_test_clean.models.v1 TF-IDF + Linear SVM.recall_rejected | 0.5934 |
-| tests.predex_test_clean.models.v1 TF-IDF + Logistic Regression.n | 2,670 |
-| tests.predex_test_clean.models.v1 TF-IDF + Logistic Regression.accuracy | 0.6562 |
-| tests.predex_test_clean.models.v1 TF-IDF + Logistic Regression.macro_f1 | 0.6562 |
-| tests.predex_test_clean.models.v1 TF-IDF + Logistic Regression.balanced_accuracy | 0.6565 |
-| tests.predex_test_clean.models.v1 TF-IDF + Logistic Regression.mcc | 0.3131 |
-| tests.predex_test_clean.models.v1 TF-IDF + Logistic Regression.roc_auc | 0.7178 |
-| tests.predex_test_clean.models.v1 TF-IDF + Logistic Regression.ece | 0.031 |
-| tests.predex_test_clean.models.v1 TF-IDF + Logistic Regression.recall_accepted | 0.6733 |
-| tests.predex_test_clean.models.v1 TF-IDF + Logistic Regression.recall_rejected | 0.6397 |
-| tests.predex_test_clean.models.v1 TF-IDF + Naive Bayes.n | 2,670 |
-| tests.predex_test_clean.models.v1 TF-IDF + Naive Bayes.accuracy | 0.6037 |
-| tests.predex_test_clean.models.v1 TF-IDF + Naive Bayes.macro_f1 | 0.6035 |
-| tests.predex_test_clean.models.v1 TF-IDF + Naive Bayes.balanced_accuracy | 0.6035 |
-| tests.predex_test_clean.models.v1 TF-IDF + Naive Bayes.mcc | 0.2071 |
-| tests.predex_test_clean.models.v1 TF-IDF + Naive Bayes.roc_auc | 0.6397 |
-| tests.predex_test_clean.models.v1 TF-IDF + Naive Bayes.ece | 0.1702 |
-| tests.predex_test_clean.models.v1 TF-IDF + Naive Bayes.recall_accepted | 0.5916 |
-| tests.predex_test_clean.models.v1 TF-IDF + Naive Bayes.recall_rejected | 0.6154 |
-| tests.predex_test_clean.models.v2 full.n | 2,670 |
-| tests.predex_test_clean.models.v2 full.accuracy | 0.7816 |
-| tests.predex_test_clean.models.v2 full.macro_f1 | 0.7816 |
-| tests.predex_test_clean.models.v2 full.balanced_accuracy | 0.7818 |
-| tests.predex_test_clean.models.v2 full.mcc | 0.5636 |
-| tests.predex_test_clean.models.v2 full.roc_auc | 0.8701 |
-| tests.predex_test_clean.models.v2 full.ece | 0.0354 |
-| tests.predex_test_clean.models.v2 full.recall_accepted | 0.7924 |
-| tests.predex_test_clean.models.v2 full.recall_rejected | 0.7713 |
-| comparisons.v2_full_vs_v1_on_predex_test.cases | 2,795 |
-| comparisons.v2_full_vs_v1_on_predex_test.b_right_a_wrong | 227 |
-| comparisons.v2_full_vs_v1_on_predex_test.a_right_b_wrong | 170 |
-| comparisons.v2_full_vs_v1_on_predex_test.p_value | 0.004883 |
-| comparisons.v2_full_vs_v1_on_predex_test_clean.cases | 2,670 |
-| comparisons.v2_full_vs_v1_on_predex_test_clean.b_right_a_wrong | 218 |
-| comparisons.v2_full_vs_v1_on_predex_test_clean.a_right_b_wrong | 159 |
-| comparisons.v2_full_vs_v1_on_predex_test_clean.p_value | 0.002768 |
-| leakage_gap_macro_f1.cases | 2,288 |
-| leakage_gap_macro_f1.full_judgment | 0.7937 |
-| leakage_gap_macro_f1.facts_only | 0.5949 |
+| Test set | Model | n | Accuracy | Macro F1 | ROC AUC |
+|---|---|---|---|---|---|
+| FIRAC 2024-26 | Majority class | 1,356 | 0.7485 | 0.4281 | 0.5000 |
+| FIRAC 2024-26 | TF-IDF + LogReg (facts) | 1,356 | 0.7279 | 0.6147 | 0.6990 |
+| FIRAC 2024-26 | v1 InLegalBERT last-512 (deployed) | 1,356 | 0.7382 | 0.4827 | 0.5694 |
+| FIRAC 2024-26 | v2 facts | 1,356 | 0.7928 | 0.7166 | 0.8073 |
+| FIRAC 2024-26 | v2 full | 1,356 | 0.7168 | 0.5485 | 0.6144 |
+| NyayaFacts gold | Majority class | 2,288 | 0.4869 | 0.3275 | 0.5000 |
+| NyayaFacts gold | TF-IDF + LogReg (facts) | 2,288 | 0.6119 | 0.6118 | 0.6622 |
+| NyayaFacts gold | v1 InLegalBERT last-512 (deployed) | 2,288 | 0.5647 | 0.5394 | 0.6311 |
+| NyayaFacts gold | v2 facts | 2,288 | 0.5966 | 0.5949 | 0.6459 |
+| NyayaFacts gold | v2 full | 2,288 | 0.5809 | 0.5768 | 0.6278 |
+| PredEx test | Majority class | 2,795 | 0.4941 | 0.3307 | 0.5000 |
+| PredEx test | TF-IDF + LogReg (full) | 2,795 | 0.6490 | 0.6489 | 0.7149 |
+| PredEx test | v1 InLegalBERT last-512 (deployed) | 2,795 | 0.7624 | 0.7624 | 0.8452 |
+| PredEx test | v1 TF-IDF + Linear SVM | 2,795 | 0.6726 | 0.6715 | 0.7333 |
+| PredEx test | v1 TF-IDF + Logistic Regression | 2,795 | 0.6691 | 0.6690 | 0.7344 |
+| PredEx test | v1 TF-IDF + Naive Bayes | 2,795 | 0.6072 | 0.6071 | 0.6451 |
+| PredEx test | v2 full | 2,795 | 0.7828 | 0.7828 | 0.8708 |
+| PredEx clean | Majority class | 2,670 | 0.4906 | 0.3291 | 0.5000 |
+| PredEx clean | TF-IDF + LogReg (full) | 2,670 | 0.6483 | 0.6483 | 0.7132 |
+| PredEx clean | v1 InLegalBERT last-512 (deployed) | 2,670 | 0.7596 | 0.7595 | 0.8420 |
+| PredEx clean | v1 TF-IDF + Linear SVM | 2,670 | 0.6596 | 0.6585 | 0.7160 |
+| PredEx clean | v1 TF-IDF + Logistic Regression | 2,670 | 0.6562 | 0.6562 | 0.7178 |
+| PredEx clean | v1 TF-IDF + Naive Bayes | 2,670 | 0.6037 | 0.6035 | 0.6397 |
+| PredEx clean | v2 full | 2,670 | 0.7816 | 0.7816 | 0.8701 |
+
+Leakage gap on the same 2,288 cases: full judgment 0.7937, facts only 0.5949.
+
+Full per-class recall, MCC and calibration error for every row are in `docs/pdf-source/eval_summary.json`.
