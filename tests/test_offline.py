@@ -205,3 +205,16 @@ def test_near_duplicate_keys_ignore_spacing():
     a = "The appellant  was convicted. " * 60
     b = "The appellant was convicted ." * 60
     assert bd.text_hash(a) == bd.text_hash(b) and bd.near_keys(a) == bd.near_keys(b)
+
+
+def test_side_claims_are_removed():
+    from app.text_utils import drop_side_claims
+    t, removed = drop_side_claims("The appeal is likely accepted. The State will lose and the employee keeps the pay. Four cases went that way.")
+    assert removed and "will lose" not in t and "Four cases" in t
+    assert drop_side_claims("Appeal accepted in 4 of 5 cases.") == ("Appeal accepted in 4 of 5 cases.", False)
+
+
+def test_side_claims_keep_layout():
+    from app.text_utils import drop_side_claims
+    t, removed = drop_side_claims("**Why**\nThe State will lose. Four cases agree.\n\n**Laws**\n- Article 14")
+    assert removed and t.startswith("**Why**\n") and "\n\n**Laws**\n- Article 14" in t and "Four cases agree." in t

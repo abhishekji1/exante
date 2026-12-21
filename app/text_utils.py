@@ -49,6 +49,23 @@ def shared_rows(q: np.ndarray, hashes: np.ndarray, rows: np.ndarray, n_rows: int
     return np.flatnonzero(counts >= max(min_shared, int(min_frac * len(q))))
 
 
+SIDE = re.compile(r"\b(in favou?r of|will (?:win|lose)|would (?:win|lose)|(?:wins|won|loses|lost) (?:the|its|his|her|their)\b)", re.I)
+
+
+def drop_side_claims(text: str) -> tuple[str, bool]:
+    """Remove sentences that say which party wins or is favoured (the LLM often misreads who the appellant is)."""
+    pieces = re.split(r"((?<=[.!?])[ \t]+|\n+)", text or "")          # sentences and the separators between them
+    out, removed = [], False
+    for i in range(0, len(pieces), 2):
+        sent, sep = pieces[i], pieces[i + 1] if i + 1 < len(pieces) else ""
+        if SIDE.search(sent):
+            removed = True
+            out.append("\n" * sep.count("\n"))                         # keep line breaks, drop the sentence
+        else:
+            out.append(sent + sep)
+    return ("".join(out) if removed else text), removed
+
+
 def clean(t: str) -> str:
     return re.sub(r"\s+", " ", t or "").strip()
 

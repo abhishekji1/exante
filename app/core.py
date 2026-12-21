@@ -36,7 +36,7 @@ from transformers import AutoModel, AutoTokenizer
 from app import exante_model as em
 from app.guard import DailyBudget, RateLimiter
 from app.llm_router import AllProvidersFailed, get_router
-from app.text_utils import (check_citations, clean, fuse, looks_like_judgment, norm_text, shared_rows, shingle_hashes,
+from app.text_utils import (check_citations, clean, drop_side_claims, fuse, looks_like_judgment, norm_text, shared_rows, shingle_hashes,
                              unknown_provisions)
 
 APP_VERSION = "2.0.0"
@@ -201,11 +201,9 @@ EXPLAIN = ("You explain the predicted outcome of an Indian Supreme Court appeal 
            "case you only know its outcome and a short excerpt, so do not claim what the court held beyond that. Name laws only "
            "from the list given; if the list says none found, say the similar cases do not cite specific provisions. Write three "
            "short parts with bold headings: Why the model leans this way, Laws that may be relevant, Questions to ask a lawyer. "
-           "150 to 250 words, plain English. 'Accepted' means the court allowed the appeal, so the party that appealed won; "
-           "'rejected' means the appellant lost. First say who the appellant is in this case, and state the prediction in "
-           "those terms. In a similar case the appellant may be a different kind of party (an employee in one, the State in "
-           "another), so never say a similar case favoured a particular side unless its excerpt says so. "
-           "The model prediction given is final: explain why the model leans that way and never "
+           "150 to 250 words, plain English. Describe every outcome only as 'appeal accepted' or 'appeal rejected'. Never say "
+           "who wins, loses or is favoured, and never use the words win, lose or 'in favour of': the appellant differs from "
+           "case to case and is easy to misread. The model prediction given is final: explain why the model leans that way and never "
            "state or argue for a different outcome. If most similar cases went the other way, say so plainly as a reason for "
            "caution. If the prediction is marked too close to call, say the case could go either way. "
            "End with: This is an academic project, not legal advice.")
@@ -267,6 +265,10 @@ def predict(text: str, mode: str = "auto", client: str = "local", use_llm: bool 
             llm_used.append(info)
             if removed:
                 notes.append("Citations to cases that were not retrieved were removed from the explanation.")
+            explanation, sided = drop_side_claims(explanation)
+            if sided:
+                notes.append("Sentences saying which side wins were removed from the explanation; read the outcome as "
+                             "'appeal accepted' or 'appeal rejected' only.")
             extra = unknown_provisions(explanation, [x["law"] for x in laws], model_text)
             if extra:
                 notes.append("The explanation mentions provisions that are not in the similar cases or your text ("
