@@ -2,7 +2,7 @@
 
 Updated 2026-12-21 (v2.0.0 live; docs built).
 
-- State: LEDGER.md is the source of truth. T1-T7 and T9 complete; T8 partial (CI deploy secret); T10 README showcase running.
+- State: LEDGER.md is the source of truth. T1-T7 and T9 complete; T8 partial (CI deploy secret); T10 README showcase complete (release v2.0.0).
 - Live: https://huggingface.co/spaces/abhishek-1-gglacc/exante (RUNNING, v2). Artifacts: HF model repo
   abhishek-1-gglacc/exante-v2-artifacts, pinned by Space variable ARTIFACTS_REVISION=1e22f24f383e4ddb1c6e4b7cace9e677358b7e2d.
 - Final training output: .omni/kaggle/output_v2/out (gitignored). .omni/kaggle/output/ is run 1 (leaky), reference only.
