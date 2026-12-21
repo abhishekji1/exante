@@ -1,0 +1,97 @@
+{
+  "recorded_at": "2026-12-21T02:12:33Z",
+  "environment": "live",
+  "base_url": "https://abhishek-1-gglacc-exante.hf.space",
+  "duration_s": 68.9,
+  "hero": {
+    "start_s": 20.94,
+    "seconds": 16.0,
+    "width": 960,
+    "fps": 10,
+    "mb": 0.7
+  },
+  "files": {
+    "demo-poster.png": 375135,
+    "demo.gif": 702888,
+    "demo.mp4": 1608606,
+    "social-preview.png": 311869
+  },
+  "steps": [
+    {
+      "id": "open",
+      "action": "goto",
+      "t": 0.0
+    },
+    {
+      "id": "loaded",
+      "action": "wait_for",
+      "t": 1.3
+    },
+    {
+      "id": "tab",
+      "action": "click",
+      "t": 4.49
+    },
+    {
+      "id": "ask",
+      "action": "fill",
+      "t": 6.81
+    },
+    {
+      "id": "send",
+      "action": "click",
+      "t": 20.94
+    },
+    {
+      "id": "answer",
+      "action": "wait_for",
+      "t": 22.28
+    },
+    {
+      "id": "verdict",
+      "action": "scroll",
+      "t": 24.47
+    },
+    {
+      "id": "shot-answer",
+      "action": "screenshot",
+      "t": 29.53
+    },
+    {
+      "id": "explain",
+      "action": "scroll",
+      "t": 30.55
+    },
+    {
+      "id": "cases",
+      "action": "scroll",
+      "t": 35.61
+    },
+    {
+      "id": "top",
+      "action": "scroll",
+      "t": 40.67
+    },
+    {
+      "id": "dash",
+      "action": "click",
+      "t": 42.28
+    },
+    {
+      "id": "metrics",
+      "action": "click",
+      "t": 48.68
+    },
+    {
+      "id": "metrics-scroll",
+      "action": "scroll",
+      "t": 55.97
+    },
+    {
+      "id": "outro",
+      "action": "scroll",
+      "t": 60.02
+    }
+  ],
+  "warnings": []
+}

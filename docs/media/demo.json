@@ -1,0 +1,142 @@
+{
+  "_comment": "ExAnte README demo. One real journey on the live Space: describe a situation, get the prediction, similar cases and laws, then the dashboard and Metrics & Status tabs. Input is sample S2 from docs/pdf-source/samples.json.",
+  "base_url": "https://abhishek-1-gglacc-exante.hf.space",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "headers": {},
+  "blur": [],
+  "step_pause": 0.9,
+  "typing_delay_ms": 45,
+  "target_seconds": [
+    60,
+    90
+  ],
+  "steps": [
+    {
+      "id": "open",
+      "goto": "/",
+      "caption": "ExAnte: Supreme Court appeal outcome forecasts",
+      "wait": 1
+    },
+    {
+      "id": "loaded",
+      "wait_for": {
+        "text": "Predict an outcome"
+      },
+      "timeout": 120,
+      "wait": 3
+    },
+    {
+      "id": "tab",
+      "click": {
+        "role": "tab",
+        "name": "Predict an outcome"
+      },
+      "caption": "Describe a situation in plain words",
+      "wait": 1.5
+    },
+    {
+      "id": "ask",
+      "fill": {
+        "label": "Your input"
+      },
+      "text": "My employer, a state electricity board, dismissed me after 12 years of service without holding any inquiry, saying my post was abolished. The High Court dismissed my writ petition. I want reinstatement with back wages."
+    },
+    {
+      "id": "send",
+      "click": {
+        "role": "button",
+        "name": "Predict"
+      },
+      "caption": "Rewritten as facts, read by the facts model"
+    },
+    {
+      "id": "answer",
+      "wait_for": {
+        "text": "Similar decided cases accepted"
+      },
+      "timeout": 120,
+      "wait": 0.3
+    },
+    {
+      "id": "verdict",
+      "scroll": {
+        "text": "How your description was read"
+      },
+      "caption": "Calibrated outcome and how reliable it is",
+      "wait": 5
+    },
+    {
+      "id": "shot-answer",
+      "screenshot": "demo_predict.png"
+    },
+    {
+      "id": "explain",
+      "scroll": {
+        "text": "Why the model leans this way"
+      },
+      "caption": "An explanation checked against the cases",
+      "wait": 5
+    },
+    {
+      "id": "cases",
+      "scroll": {
+        "text": "Five most similar decided cases"
+      },
+      "caption": "Five most similar decided cases and their laws",
+      "wait": 5
+    },
+    {
+      "id": "top",
+      "scroll": "top",
+      "wait": 1
+    },
+    {
+      "id": "dash",
+      "click": {
+        "role": "tab",
+        "name": "Dashboard"
+      },
+      "caption": "46,578 decisions from 1950 to 2026",
+      "wait": 6
+    },
+    {
+      "id": "metrics",
+      "click": {
+        "role": "tab",
+        "name": "Metrics & Status"
+      },
+      "caption": "Every model on every test set",
+      "wait": 6
+    },
+    {
+      "id": "metrics-scroll",
+      "scroll": {
+        "text": "Live status"
+      },
+      "wait": 4
+    },
+    {
+      "id": "outro",
+      "scroll": "top",
+      "caption": "Try it: huggingface.co/spaces/abhishek-1-gglacc/exante",
+      "wait": 4
+    }
+  ],
+  "hero": {
+    "from": "send",
+    "seconds": 16,
+    "speed": 1.0
+  },
+  "gif": {
+    "width": 960,
+    "fps": 10,
+    "max_mb": 5
+  },
+  "mp4": {
+    "width": 1280,
+    "crf": 26
+  }
+}
