@@ -1,0 +1,404 @@
+{
+ "source": "ExAnte v2 Kaggle run, kernel kabhishekk1/exante-v2-training version 2, generated 2026-12-21 00:03:58 UTC",
+ "tests": {
+  "firac_2024": {
+   "label": "FIRAC-APPEALS facts, decided Jul 2024 to 2026 (temporal, silver labels)",
+   "models": {
+    "Majority class": {
+     "n": 1356,
+     "accuracy": 0.7485,
+     "macro_f1": 0.4281,
+     "macro_f1_ci95": [
+      0.4202650705429671,
+      0.43570536828963796
+     ],
+     "balanced_accuracy": 0.5,
+     "mcc": 0.0,
+     "roc_auc": 0.5,
+     "ece": 0.2515,
+     "recall_accepted": 1.0,
+     "recall_rejected": 0.0
+    },
+    "TF-IDF + LogReg (facts)": {
+     "n": 1356,
+     "accuracy": 0.7279,
+     "macro_f1": 0.6147,
+     "macro_f1_ci95": [
+      0.5850372227082972,
+      0.6438853524738255
+     ],
+     "balanced_accuracy": 0.6089,
+     "mcc": 0.2334,
+     "roc_auc": 0.699,
+     "ece": 0.0318,
+     "recall_accepted": 0.8483,
+     "recall_rejected": 0.3695
+    },
+    "v1 InLegalBERT last-512 (deployed)": {
+     "n": 1356,
+     "accuracy": 0.7382,
+     "macro_f1": 0.4827,
+     "macro_f1_ci95": [
+      0.4579571347507296,
+      0.5081718841585118
+     ],
+     "balanced_accuracy": 0.5165,
+     "mcc": 0.0684,
+     "roc_auc": 0.5694,
+     "ece": 0.0452,
+     "recall_accepted": 0.9626,
+     "recall_rejected": 0.0704
+    },
+    "v2 facts": {
+     "n": 1356,
+     "accuracy": 0.7928,
+     "macro_f1": 0.7166,
+     "macro_f1_ci95": [
+      0.6890008621117341,
+      0.7440184265043045
+     ],
+     "balanced_accuracy": 0.7107,
+     "mcc": 0.4343,
+     "roc_auc": 0.8073,
+     "ece": 0.0445,
+     "recall_accepted": 0.8759,
+     "recall_rejected": 0.5455
+    },
+    "v2 full": {
+     "n": 1356,
+     "accuracy": 0.7168,
+     "macro_f1": 0.5485,
+     "macro_f1_ci95": [
+      0.5189476850159215,
+      0.577438960765446
+     ],
+     "balanced_accuracy": 0.5489,
+     "mcc": 0.1231,
+     "roc_auc": 0.6144,
+     "ece": 0.1022,
+     "recall_accepted": 0.8867,
+     "recall_rejected": 0.2111
+    }
+   }
+  },
+  "nyayafacts_gold": {
+   "label": "NyayaFacts expert facts of PredEx test cases (gold labels)",
+   "models": {
+    "Majority class": {
+     "n": 2288,
+     "accuracy": 0.4869,
+     "macro_f1": 0.3275,
+     "macro_f1_ci95": [
+      0.3180327868852459,
+      0.3372054232384438
+     ],
+     "balanced_accuracy": 0.5,
+     "mcc": 0.0,
+     "roc_auc": 0.5,
+     "ece": 0.5131,
+     "recall_accepted": 1.0,
+     "recall_rejected": 0.0
+    },
+    "TF-IDF + LogReg (facts)": {
+     "n": 2288,
+     "accuracy": 0.6119,
+     "macro_f1": 0.6118,
+     "macro_f1_ci95": [
+      0.5915552733016529,
+      0.630055328535622
+     ],
+     "balanced_accuracy": 0.6119,
+     "mcc": 0.2236,
+     "roc_auc": 0.6622,
+     "ece": 0.0565,
+     "recall_accepted": 0.6104,
+     "recall_rejected": 0.6133
+    },
+    "v1 InLegalBERT last-512 (deployed)": {
+     "n": 2288,
+     "accuracy": 0.5647,
+     "macro_f1": 0.5394,
+     "macro_f1_ci95": [
+      0.5186129543121918,
+      0.558615054751752
+     ],
+     "balanced_accuracy": 0.5712,
+     "mcc": 0.1639,
+     "roc_auc": 0.6311,
+     "ece": 0.1163,
+     "recall_accepted": 0.8205,
+     "recall_rejected": 0.322
+    },
+    "v2 facts": {
+     "n": 2288,
+     "accuracy": 0.5966,
+     "macro_f1": 0.5949,
+     "macro_f1_ci95": [
+      0.5758348192780813,
+      0.6138363986998351
+     ],
+     "balanced_accuracy": 0.5953,
+     "mcc": 0.1916,
+     "roc_auc": 0.6459,
+     "ece": 0.0438,
+     "recall_accepted": 0.5458,
+     "recall_rejected": 0.6448
+    },
+    "v2 full": {
+     "n": 2288,
+     "accuracy": 0.5809,
+     "macro_f1": 0.5768,
+     "macro_f1_ci95": [
+      0.5552193330227788,
+      0.5968868936856638
+     ],
+     "balanced_accuracy": 0.5838,
+     "mcc": 0.1718,
+     "roc_auc": 0.6278,
+     "ece": 0.0651,
+     "recall_accepted": 0.6966,
+     "recall_rejected": 0.471
+    }
+   }
+  },
+  "predex_test": {
+   "label": "PredEx test, full judgment (v1 split, 2,795 cases)",
+   "models": {
+    "Majority class": {
+     "n": 2795,
+     "accuracy": 0.4941,
+     "macro_f1": 0.3307,
+     "macro_f1_ci95": [
+      0.3224201349087382,
+      0.33909116077383056
+     ],
+     "balanced_accuracy": 0.5,
+     "mcc": 0.0,
+     "roc_auc": 0.5,
+     "ece": 0.5059,
+     "recall_accepted": 1.0,
+     "recall_rejected": 0.0
+    },
+    "TF-IDF + LogReg (full)": {
+     "n": 2795,
+     "accuracy": 0.649,
+     "macro_f1": 0.6489,
+     "macro_f1_ci95": [
+      0.6312587493769509,
+      0.6672348854469693
+     ],
+     "balanced_accuracy": 0.6493,
+     "mcc": 0.2988,
+     "roc_auc": 0.7149,
+     "ece": 0.0239,
+     "recall_accepted": 0.6727,
+     "recall_rejected": 0.6259
+    },
+    "v1 InLegalBERT last-512 (deployed)": {
+     "n": 2795,
+     "accuracy": 0.7624,
+     "macro_f1": 0.7624,
+     "macro_f1_ci95": [
+      0.7458815309370153,
+      0.7778247004015927
+     ],
+     "balanced_accuracy": 0.7624,
+     "mcc": 0.5248,
+     "roc_auc": 0.8452,
+     "ece": 0.0255,
+     "recall_accepted": 0.7618,
+     "recall_rejected": 0.7631
+    },
+    "v1 TF-IDF + Linear SVM": {
+     "n": 2795,
+     "accuracy": 0.6726,
+     "macro_f1": 0.6715,
+     "macro_f1_ci95": [
+      0.6536604906930701,
+      0.689067419264236
+     ],
+     "balanced_accuracy": 0.6734,
+     "mcc": 0.3498,
+     "roc_auc": 0.7333,
+     "ece": 0.0308,
+     "recall_accepted": 0.7408,
+     "recall_rejected": 0.6061
+    },
+    "v1 TF-IDF + Logistic Regression": {
+     "n": 2795,
+     "accuracy": 0.6691,
+     "macro_f1": 0.669,
+     "macro_f1_ci95": [
+      0.6511535713685521,
+      0.6869211529482788
+     ],
+     "balanced_accuracy": 0.6693,
+     "mcc": 0.3387,
+     "roc_auc": 0.7344,
+     "ece": 0.0252,
+     "recall_accepted": 0.6879,
+     "recall_rejected": 0.6506
+    },
+    "v1 TF-IDF + Naive Bayes": {
+     "n": 2795,
+     "accuracy": 0.6072,
+     "macro_f1": 0.6071,
+     "macro_f1_ci95": [
+      0.5880620984476191,
+      0.6243311143288763
+     ],
+     "balanced_accuracy": 0.6072,
+     "mcc": 0.2143,
+     "roc_auc": 0.6451,
+     "ece": 0.168,
+     "recall_accepted": 0.6075,
+     "recall_rejected": 0.6068
+    },
+    "v2 full": {
+     "n": 2795,
+     "accuracy": 0.7828,
+     "macro_f1": 0.7828,
+     "macro_f1_ci95": [
+      0.7663414046679835,
+      0.7992259276146081
+     ],
+     "balanced_accuracy": 0.783,
+     "mcc": 0.566,
+     "roc_auc": 0.8708,
+     "ece": 0.0354,
+     "recall_accepted": 0.7958,
+     "recall_rejected": 0.7702
+    }
+   }
+  },
+  "predex_test_clean": {
+   "label": "PredEx test without the cases v1 saw a copy of in training (clean subset)",
+   "models": {
+    "Majority class": {
+     "n": 2670,
+     "accuracy": 0.4906,
+     "macro_f1": 0.3291,
+     "macro_f1_ci95": [
+      0.32061068702290074,
+      0.33730865308399954
+     ],
+     "balanced_accuracy": 0.5,
+     "mcc": 0.0,
+     "roc_auc": 0.5,
+     "ece": 0.5094,
+     "recall_accepted": 1.0,
+     "recall_rejected": 0.0
+    },
+    "TF-IDF + LogReg (full)": {
+     "n": 2670,
+     "accuracy": 0.6483,
+     "macro_f1": 0.6483,
+     "macro_f1_ci95": [
+      0.630662540690929,
+      0.667320781818144
+     ],
+     "balanced_accuracy": 0.6486,
+     "mcc": 0.2973,
+     "roc_auc": 0.7132,
+     "ece": 0.0237,
+     "recall_accepted": 0.6641,
+     "recall_rejected": 0.6331
+    },
+    "v1 InLegalBERT last-512 (deployed)": {
+     "n": 2670,
+     "accuracy": 0.7596,
+     "macro_f1": 0.7595,
+     "macro_f1_ci95": [
+      0.742292382036721,
+      0.7764034209072643
+     ],
+     "balanced_accuracy": 0.7595,
+     "mcc": 0.519,
+     "roc_auc": 0.842,
+     "ece": 0.0263,
+     "recall_accepted": 0.7573,
+     "recall_rejected": 0.7618
+    },
+    "v1 TF-IDF + Linear SVM": {
+     "n": 2670,
+     "accuracy": 0.6596,
+     "macro_f1": 0.6585,
+     "macro_f1_ci95": [
+      0.6405566353145974,
+      0.6765180258417629
+     ],
+     "balanced_accuracy": 0.6608,
+     "mcc": 0.3243,
+     "roc_auc": 0.716,
+     "ece": 0.0246,
+     "recall_accepted": 0.7282,
+     "recall_rejected": 0.5934
+    },
+    "v1 TF-IDF + Logistic Regression": {
+     "n": 2670,
+     "accuracy": 0.6562,
+     "macro_f1": 0.6562,
+     "macro_f1_ci95": [
+      0.6381934770007711,
+      0.6741544100735435
+     ],
+     "balanced_accuracy": 0.6565,
+     "mcc": 0.3131,
+     "roc_auc": 0.7178,
+     "ece": 0.031,
+     "recall_accepted": 0.6733,
+     "recall_rejected": 0.6397
+    },
+    "v1 TF-IDF + Naive Bayes": {
+     "n": 2670,
+     "accuracy": 0.6037,
+     "macro_f1": 0.6035,
+     "macro_f1_ci95": [
+      0.5850151929522028,
+      0.6209695107794093
+     ],
+     "balanced_accuracy": 0.6035,
+     "mcc": 0.2071,
+     "roc_auc": 0.6397,
+     "ece": 0.1702,
+     "recall_accepted": 0.5916,
+     "recall_rejected": 0.6154
+    },
+    "v2 full": {
+     "n": 2670,
+     "accuracy": 0.7816,
+     "macro_f1": 0.7816,
+     "macro_f1_ci95": [
+      0.7657178679537527,
+      0.7984618413924964
+     ],
+     "balanced_accuracy": 0.7818,
+     "mcc": 0.5636,
+     "roc_auc": 0.8701,
+     "ece": 0.0354,
+     "recall_accepted": 0.7924,
+     "recall_rejected": 0.7713
+    }
+   }
+  }
+ },
+ "comparisons": {
+  "v2_full_vs_v1_on_predex_test": {
+   "cases": 2795,
+   "b_right_a_wrong": 227,
+   "a_right_b_wrong": 170,
+   "p_value": 0.004883
+  },
+  "v2_full_vs_v1_on_predex_test_clean": {
+   "cases": 2670,
+   "b_right_a_wrong": 218,
+   "a_right_b_wrong": 159,
+   "p_value": 0.002768
+  }
+ },
+ "leakage_gap_macro_f1": {
+  "cases": 2288,
+  "full_judgment": 0.7937,
+  "facts_only": 0.5949
+ }
+}

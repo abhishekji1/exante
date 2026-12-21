@@ -201,7 +201,11 @@ EXPLAIN = ("You explain the predicted outcome of an Indian Supreme Court appeal 
            "case you only know its outcome and a short excerpt, so do not claim what the court held beyond that. Name laws only "
            "from the list given; if the list says none found, say the similar cases do not cite specific provisions. Write three "
            "short parts with bold headings: Why the model leans this way, Laws that may be relevant, Questions to ask a lawyer. "
-           "150 to 250 words, plain English. The model prediction given is final: explain why the model leans that way and never "
+           "150 to 250 words, plain English. 'Accepted' means the court allowed the appeal, so the party that appealed won; "
+           "'rejected' means the appellant lost. First say who the appellant is in this case, and state the prediction in "
+           "those terms. In a similar case the appellant may be a different kind of party (an employee in one, the State in "
+           "another), so never say a similar case favoured a particular side unless its excerpt says so. "
+           "The model prediction given is final: explain why the model leans that way and never "
            "state or argue for a different outcome. If most similar cases went the other way, say so plainly as a reason for "
            "caution. If the prediction is marked too close to call, say the case could go either way. "
            "End with: This is an academic project, not legal advice.")

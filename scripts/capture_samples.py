@@ -192,7 +192,8 @@ def to_markdown(results, env, base_url, when, max_chars):
         lines += [f"### {r['id']}: {r['feature']}", ""]
         if r["description"]:
             lines += [r["description"], ""]
-        lines += ["**Input**", "", "```", r["input"], "```", "", f"**Output** (status {r['status']}, {r['ms']} ms)", "",
+        inp = r["input"] if len(r["input"]) <= max_chars else r["input"][:max_chars] + f"\n... (input truncated here; {len(r['input']):,} characters in all)"
+        lines += ["**Input**", "", "```", inp, "```", "", f"**Output** (status {r['status']}, {r['ms']} ms)", "",
                   "```", out, "```", ""]
         if not r["ok"]:
             lines += [f"> [!WARNING]\n> Did not meet the expected result: {'; '.join(r['why'])}.", ""]
