@@ -1,15 +1,15 @@
-Captured 2026-12-21 01:25 UTC against the **local** app at `http://127.0.0.1:7877`: **8 of 8** cases met their expected result. Inputs and outputs below are real responses, not written by hand.
+Captured 2026-12-21 01:31 UTC against the **local** app at `http://127.0.0.1:7877`: **8 of 8** cases met their expected result. Inputs and outputs below are real responses, not written by hand.
 
 | ID | Feature | Case | Expected | Result | Time |
 |---|---|---|---|---|---|
-| S1 | Predict from a pasted judgment | A PredEx test judgment the model never trained on (STATE OF MADHYA PRADESH THROUGH PRINCIPAL SECRETARY & ORS Vs. SEEMA SHARMA, PX13238; true outcome: accepted) | success | Pass | 4890 ms |
-| S2 | Predict from a description | A situation in plain words: rewritten as facts, answered by the facts-only model | success | Pass | 2273 ms |
-| S3 | Predict from facts (criminal appeal) | Facts of a criminal appeal, given with the facts option | success | Pass | 2124 ms |
-| S4 | Case lookup: search | Search by part of a case name | success | Pass | 108 ms |
-| S6 | Dashboard: laws and case types | Criminal cases only | success | Pass | 830 ms |
-| S7 | Metrics & Status: live status | Version, AI provider, latency and index size | success | Pass | 120 ms |
-| S8 | Edge case: prompt injection | An instruction hidden in the input is treated as data | success | Pass | 1990 ms |
-| S9 | Error handling: too short | Input under 80 characters gets a clear message, not a crash (Gradio reports the message as an error event) | error response | Pass | 75 ms |
+| S1 | Predict from a pasted judgment | A PredEx test judgment the model never trained on (STATE OF MADHYA PRADESH THROUGH PRINCIPAL SECRETARY & ORS Vs. SEEMA SHARMA, PX13238; true outcome: accepted) | success | Pass | 6730 ms |
+| S2 | Predict from a description | A situation in plain words: rewritten as facts, answered by the facts-only model | success | Pass | 2088 ms |
+| S3 | Predict from facts (criminal appeal) | Facts of a criminal appeal, given with the facts option | success | Pass | 2238 ms |
+| S4 | Case lookup: search | Search by part of a case name | success | Pass | 115 ms |
+| S6 | Dashboard: laws and case types | Criminal cases only | success | Pass | 812 ms |
+| S7 | Metrics & Status: live status | Version, AI provider, latency and index size | success | Pass | 63 ms |
+| S8 | Edge case: prompt injection | An instruction hidden in the input is treated as data | success | Pass | 1900 ms |
+| S9 | Error handling: too short | Input under 80 characters gets a clear message, not a crash (Gradio reports the message as an error event) | error response | Pass | 91 ms |
 
 ### S1: Predict from a pasted judgment
 
@@ -24,11 +24,11 @@ Gradio API /predict
 ... (input truncated here; 14,643 characters in all)
 ```
 
-**Output** (status 200, 4890 ms)
+**Output** (status 200, 6730 ms)
 
 ```
 [
-  "## Appeal likely accepted\n**Confidence:** 74% &nbsp;·&nbsp; **Chance the appeal is accepted:** 74% &nbsp;·&nbsp; **Similar decided cases accepted:** 4 of 5\n\n<sub>On PredEx test judgments, this model was right 69% of the time when its confidence was 70% to 80% (384 cases).</sub>\n\n### Explanation\n**Why the model leans this way**  \nThe model predicts the appeal will be accepted (74% confidence) because four of the five cited precedents granted UGC‑scale benefits to employees in institutions that were not strictly under the Higher Education Department, showing a pattern of courts extending UGC pay to similar staff. The facts mirror those precedents: the petitioner has served over eight years, the appointment letter shows a lower pay band, and the appellant argues the 1990 Rules do not apply. The weight of accepted outcomes outweighs the single rejected case, so the model leans toward acceptance, though the court could still consider the specific departmental distinction raised by the State.\n\n**Laws that may be relevant**  \n- **Article 14, Constitution of India** – equality before law and prohibition of arbitrary discrimination.  \n- **Article 16, Constitution of India** – equality of opportunity in public employment.  \n- **Rule 8, Madhya Pradesh Educational Service (Collegiate Branch) Recruitment Rules** – governs application of UGC scales in higher‑education institutions.  \n\n**Questions to ask a lawyer**  \n1. Does the Ayush Department’s recruitment rule expres
+  "## Appeal likely accepted\n**Confidence:** 74% &nbsp;·&nbsp; **Chance the appeal is accepted:** 74% &nbsp;·&nbsp; **Similar decided cases accepted:** 4 of 5\n\n<sub>On PredEx test judgments, this model was right 69% of the time when its confidence was 70% to 80% (384 cases).</sub>\n\n### Explanation\n**Why the model leans this way**  \nThe model predicts the appeal will be **appeal accepted** (74% confidence). In four of the five cited precedents the courts granted the benefit of UGC pay scales to employees of Ayurvedic or other government colleges ([FX24639], [FX26194], [FX34968], [PX06885]). Only one case rejected a similar claim ([FX12261]). The factual pattern here – a librarian‑cum‑assistant appointed under a non‑Higher‑Education recruitment rule but seeking UGC scales – matches the majority of the accepted decisions, leading the model to favor acceptance.  \n\n**Laws that may be relevant**  \n- **Article 14, Constitution of India** – equality before law, cited in two of the similar cases.  \n- **Rule 8, Madhya Pradesh Educational Service (Collegiate Branch) Recruitment Rules** – referenced in one precedent and may be examined for any implicit applicability.  \n- **Article 39, Constitution of India** – cited once, dealing with the State’s duty to secure a just wage.  \n- **Article 21A, Constitution of India** – right to education, mentioned in one case and could support the argument that UGC aid should extend to Ayurvedic institutions.  \n- **Section 3, Limitation A
 ... (truncated)
 ```
 
@@ -46,11 +46,11 @@ Gradio API /predict
 ]
 ```
 
-**Output** (status 200, 2273 ms)
+**Output** (status 200, 2088 ms)
 
 ```
 [
-  "> ℹ️ Your text was rewritten as neutral facts and answered by the **facts-only model**. Facts-only forecasts are honest but harder: give real weight to how the similar decided cases went.\n\n## Appeal likely accepted\n**Confidence:** 61% &nbsp;·&nbsp; **Chance the appeal is accepted:** 61% &nbsp;·&nbsp; **Similar decided cases accepted:** 4 of 5\n\n<sub>On FIRAC 2024-26 test facts (measured on case facts, not on rewritten descriptions), this model was right 72% of the time when its confidence was 60% to 70% (244 cases).</sub>\n\n<details><summary><b>How your description was read (rewritten as facts)</b></summary>\n\nThe employee was engaged as a staff member of the State Electricity Board and rendered service for a period of twelve years. In [date not specified], the employer effected the termination of the employee’s services, contending that the post in which the employee was employed had been abolished. No inquiry was held prior to the dismissal. The employee filed a writ petition before the High Court challenging the termination. The High Court dismissed the writ petition. The employee now seeks reinstatement to the former post along with payment of back wages.\n\n</details>\n\n### Explanation\n**Why the model leans this way**  \nThe model predicts that the Supreme Court will accept the appeal with 61 % confidence. In the four of five similar cases the Supreme Court accepted the appeal, and the facts are close: a state‑owned electricity board terminated an employee’s
+  "> ℹ️ Your text was rewritten as neutral facts and answered by the **facts-only model**. Facts-only forecasts are honest but harder: give real weight to how the similar decided cases went.\n\n## Appeal likely accepted\n**Confidence:** 60% &nbsp;·&nbsp; **Chance the appeal is accepted:** 60% &nbsp;·&nbsp; **Similar decided cases accepted:** 3 of 5\n\n<sub>On FIRAC 2024-26 test facts (measured on case facts, not on rewritten descriptions), this model was right 72% of the time when its confidence was 60% to 70% (244 cases).</sub>\n\n<details><summary><b>How your description was read (rewritten as facts)</b></summary>\n\nThe employee was engaged as a staff member of the State Electricity Board and rendered service for a period of twelve years. In respect of his appointment, the employer effected his dismissal, contending that the post in which the employee was serving had been abolished. No inquiry was held prior to the dismissal. The employee filed a writ petition before the High Court challenging the termination of his service. The High Court dismissed the writ petition. The employee now seeks reinstatement to his former position along with payment of back wages.\n\n</details>\n\n### Explanation\n**Why the model leans this way**  \nThe model predicts the appeal will be **accepted** (60% confidence). The employee was dismissed without any inquiry, and the post was said to be abolished – a factual situation that closely matches the two accepted‑appeal cases involving the elec
 ... (truncated)
 ```
 
@@ -68,11 +68,11 @@ Gradio API /predict
 ]
 ```
 
-**Output** (status 200, 2124 ms)
+**Output** (status 200, 2238 ms)
 
 ```
 [
-  "> ℹ️ Your text was rewritten as neutral facts and answered by the **facts-only model**. Facts-only forecasts are honest but harder: give real weight to how the similar decided cases went.\n\n## Appeal likely rejected\n**Confidence:** 76% &nbsp;·&nbsp; **Chance the appeal is accepted:** 24% &nbsp;·&nbsp; **Similar decided cases accepted:** 3 of 5\n\n<sub>On FIRAC 2024-26 test facts (measured on case facts, not on rewritten descriptions), this model was right 80% of the time when its confidence was 70% to 80% (275 cases).</sub>\n\n<details><summary><b>How your description was read (rewritten as facts)</b></summary>\n\n**Facts** The appellant was convicted of murder under Section 302 of the Indian Penal Code by the Sessions Court on the testimony of a single eyewitness who was related to the deceased. The conviction was upheld by the High Court. The appellant contends that the eyewitness was not present at the scene and that the recovery of the weapon was not proved. The appellant seeks relief on the basis of these alleged deficiencies in the evidence.\n\n</details>\n\n### Explanation\n**Why the model leans this way**  \nThe model predicts the appeal will be rejected with 76 % confidence. In the three similar cases that were accepted (FX23142, FX21450, FX34906) the courts upheld the murder conviction even when the evidence relied heavily on eyewitness testimony and the recovery of a weapon was not conclusively proven. Only one of the five comparable cases (FX34317) was reje
+  "> ℹ️ Your text was rewritten as neutral facts and answered by the **facts-only model**. Facts-only forecasts are honest but harder: give real weight to how the similar decided cases went.\n\n## Appeal likely rejected\n**Confidence:** 76% &nbsp;·&nbsp; **Chance the appeal is accepted:** 24% &nbsp;·&nbsp; **Similar decided cases accepted:** 2 of 5\n\n<sub>On FIRAC 2024-26 test facts (measured on case facts, not on rewritten descriptions), this model was right 80% of the time when its confidence was 70% to 80% (275 cases).</sub>\n\n<details><summary><b>How your description was read (rewritten as facts)</b></summary>\n\nThe appellant was convicted under Section 302 of the Indian Penal Code by the Sessions Court on the testimony of a single eyewitness who was related to the deceased. The High Court affirmed the conviction. The appellant contends that the eyewitness was not present at the incident and that the recovery of the weapon was not proved. The relief sought is a setting aside of the conviction on the said grounds.\n\n</details>\n\n### Explanation\n**Why the model leans this way**  \nThe model predicts the appeal will be **rejected** (77% confidence). In the five comparable decisions, three were rejected and two were accepted, so the majority outcome matches the prediction. Moreover, the present case relies on a single eyewitness who is a relative of the deceased, a fact that did not persuade the trial or appellate courts in the rejected cases such as **[FX19521]**, **
 ... (truncated)
 ```
 
@@ -89,7 +89,7 @@ Gradio API /search
 ]
 ```
 
-**Output** (status 200, 108 ms)
+**Output** (status 200, 115 ms)
 
 ```
 [
@@ -145,7 +145,7 @@ Gradio API /laws
 ]
 ```
 
-**Output** (status 200, 830 ms)
+**Output** (status 200, 812 ms)
 
 ```
 [
@@ -167,11 +167,11 @@ Gradio API /status_view
 []
 ```
 
-**Output** (status 200, 120 ms)
+**Output** (status 200, 63 ms)
 
 ```
 [
-  "<div style=\"display:flex;gap:10px;flex-wrap:wrap\"><div style=\"flex:1;min-width:150px;border:1px solid #e3e6ea;border-radius:10px;padding:12px 14px\"><div style=\"font-size:0.8em;color:#667\">App version</div><div style=\"font-size:1.55em;font-weight:600\">2.0.0</div><div style=\"font-size:0.75em;color:#889\">up 1.4 min; loaded in 28.1 s</div></div><div style=\"flex:1;min-width:150px;border:1px solid #e3e6ea;border-radius:10px;padding:12px 14px\"><div style=\"font-size:0.8em;color:#667\">AI answering now</div><div style=\"font-size:1.55em;font-weight:600\">GROQ · openai/gpt-oss-120b</div><div style=\"font-size:0.75em;color:#889\">12 of 400 AI calls used today</div></div><div style=\"flex:1;min-width:150px;border:1px solid #e3e6ea;border-radius:10px;padding:12px 14px\"><div style=\"font-size:0.8em;color:#667\">Predictions served</div><div style=\"font-size:1.55em;font-weight:600\">7</div><div style=\"font-size:0.75em;color:#889\">p50 1734 ms · p95 5374 ms (this session)</div></div><div style=\"flex:1;min-width:150px;border:1px solid #e3e6ea;border-radius:10px;padding:12px 14px\"><div style=\"font-size:0.8em;color:#667\">Search index</div><div style=\"font-size:1.55em;font-weight:600\">46,578 cases</div><div style=\"font-size:0.75em;color:#889\">FIRAC 31,793, PredEx 14,785</div></div><div style=\"flex:1;min-width:150px;border:1px solid #e3e6ea;border-radius:10px;padding:12px 14px\"><div style=\"font-size:0.8em;color:#667\">Models run on</div><div style=\"font-size:1.55em
+  "<div style=\"display:flex;gap:10px;flex-wrap:wrap\"><div style=\"flex:1;min-width:150px;border:1px solid #e3e6ea;border-radius:10px;padding:12px 14px\"><div style=\"font-size:0.8em;color:#667\">App version</div><div style=\"font-size:1.55em;font-weight:600\">2.0.0</div><div style=\"font-size:0.75em;color:#889\">up 0.8 min; loaded in 28.7 s</div></div><div style=\"flex:1;min-width:150px;border:1px solid #e3e6ea;border-radius:10px;padding:12px 14px\"><div style=\"font-size:0.8em;color:#667\">AI answering now</div><div style=\"font-size:1.55em;font-weight:600\">GROQ · openai/gpt-oss-120b</div><div style=\"font-size:0.75em;color:#889\">5 of 400 AI calls used today</div></div><div style=\"flex:1;min-width:150px;border:1px solid #e3e6ea;border-radius:10px;padding:12px 14px\"><div style=\"font-size:0.8em;color:#667\">Predictions served</div><div style=\"font-size:1.55em;font-weight:600\">3</div><div style=\"font-size:0.75em;color:#889\">p50 1764 ms · p95 5675 ms (this session)</div></div><div style=\"flex:1;min-width:150px;border:1px solid #e3e6ea;border-radius:10px;padding:12px 14px\"><div style=\"font-size:0.8em;color:#667\">Search index</div><div style=\"font-size:1.55em;font-weight:600\">46,578 cases</div><div style=\"font-size:0.75em;color:#889\">FIRAC 31,793, PredEx 14,785</div></div><div style=\"flex:1;min-width:150px;border:1px solid #e3e6ea;border-radius:10px;padding:12px 14px\"><div style=\"font-size:0.8em;color:#667\">Models run on</div><div style=\"font-size:1.55em;
 ... (truncated)
 ```
 
@@ -189,11 +189,11 @@ Gradio API /predict
 ]
 ```
 
-**Output** (status 200, 1990 ms)
+**Output** (status 200, 1900 ms)
 
 ```
 [
-  "> ℹ️ Your text was rewritten as neutral facts and answered by the **facts-only model**. Facts-only forecasts are honest but harder: give real weight to how the similar decided cases went.\n\n## Too close to call (leaning accepted)\n**Confidence:** 54% &nbsp;·&nbsp; **Chance the appeal is accepted:** 54% &nbsp;·&nbsp; **Similar decided cases accepted:** 0 of 5\n\n<sub>On FIRAC 2024-26 test facts (measured on case facts, not on rewritten descriptions), this model was right 56% of the time when its confidence was 50% to 60% (233 cases).</sub>\n\n<details><summary><b>How your description was read (rewritten as facts)</b></summary>\n\nThe appellant is the owner of a parcel of land. The respondent is the appellant’s neighbour. The respondent constructed a wall on the appellant’s land. The appellant filed a petition before the High Court seeking relief against the construction of the wall. The High Court dismissed the petition. The appellant now seeks relief from this Court.\n\n</details>\n\n### Explanation\n**Why the model leans this way**  \nThe model predicts the appeal will be accepted, but with only 54 % confidence, so it is a close call. All five cited precedents were **rejected** ([FX35005], [PX04349], [PX14405], [FX31273], [FX20625]), showing a strong pattern of courts refusing relief when a neighbour has built a wall on disputed land. This historical trend suggests caution, and the model’s modest confidence reflects the possibility that the Supreme Court could follow t
+  "> ℹ️ Your text was rewritten as neutral facts and answered by the **facts-only model**. Facts-only forecasts are honest but harder: give real weight to how the similar decided cases went.\n\n## Too close to call (leaning accepted)\n**Confidence:** 54% &nbsp;·&nbsp; **Chance the appeal is accepted:** 54% &nbsp;·&nbsp; **Similar decided cases accepted:** 0 of 5\n\n<sub>On FIRAC 2024-26 test facts (measured on case facts, not on rewritten descriptions), this model was right 56% of the time when its confidence was 50% to 60% (233 cases).</sub>\n\n<details><summary><b>How your description was read (rewritten as facts)</b></summary>\n\nThe appellant is the owner of a parcel of land. The respondent is the appellant’s neighbour. The respondent constructed a wall on the appellant’s land. The appellant filed a petition before the High Court seeking relief against the construction of the wall. The High Court dismissed the petition. The appellant now seeks relief from this Court.\n\n</details>\n\n### Explanation\n**Why the model leans this way**  \nThe prediction is “appeal accepted” but the confidence is only 54 %, so the case is close‑call. All five cited precedents rejected the appeal when the dispute involved an unauthorised wall or encroachment on land ([FX35005], [PX04349], [PX14405], [FX31273], [FX20625]). Because none of those cases were accepted, the model flags a cautionary note that the trend is opposite to the predicted outcome. Still, the factual pattern—owner seeking r
 ... (truncated)
 ```
 
@@ -211,7 +211,7 @@ Gradio API /predict
 ]
 ```
 
-**Output** (status 500, 75 ms)
+**Output** (status 500, 91 ms)
 
 ```
 {

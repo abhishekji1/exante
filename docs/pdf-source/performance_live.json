@@ -1,0 +1,97 @@
+{
+  "environment": "live",
+  "base_url": "https://abhishek-1-gglacc-exante.hf.space",
+  "measured": "2026-12-21 01:35 UTC",
+  "client": {
+    "os": "Windows 11",
+    "cpus": 8,
+    "python": "3.14.5"
+  },
+  "sleep": {
+    "space": "abhishek-1-gglacc/exante",
+    "stage": "RUNNING",
+    "hardware": "zero-a10g",
+    "sleep_seconds": 172800,
+    "checked": "2026-12-21 01:35 UTC"
+  },
+  "ping": [
+    {
+      "name": "Home page",
+      "path": "/",
+      "method": "GET",
+      "llm": false,
+      "requests": 20,
+      "ok": 20,
+      "first_ms": 1239.8298000043724,
+      "min_ms": 320.36369998240843,
+      "p50_ms": 332.5155500060646,
+      "p95_ms": 390.33162998821416,
+      "p99_ms": 1069.9301660011395,
+      "max_ms": 1239.8298000043724,
+      "mean_ms": 377.79719499812927,
+      "errors": []
+    },
+    {
+      "name": "App config (Gradio)",
+      "path": "/config",
+      "method": "GET",
+      "llm": false,
+      "requests": 20,
+      "ok": 20,
+      "first_ms": 1460.5732999916654,
+      "min_ms": 280.5404999817256,
+      "p50_ms": 294.709599998896,
+      "p95_ms": 528.6297599857796,
+      "p99_ms": 1274.1845919904868,
+      "max_ms": 1460.5732999916654,
+      "mean_ms": 360.6828050033073,
+      "errors": []
+    },
+    {
+      "name": "API info (Gradio)",
+      "path": "/gradio_api/info",
+      "method": "GET",
+      "llm": false,
+      "requests": 20,
+      "ok": 20,
+      "first_ms": 1279.8314999963623,
+      "min_ms": 267.69869998679496,
+      "p50_ms": 274.70949999406,
+      "p95_ms": 543.5042649944086,
+      "p99_ms": 1132.5660529959705,
+      "max_ms": 1279.8314999963623,
+      "mean_ms": 335.98128499725135,
+      "errors": []
+    }
+  ],
+  "llm": {
+    "rows": [
+      {
+        "priority": 1,
+        "provider": "GROQ",
+        "model": "openai/gpt-oss-120b",
+        "calls": 3,
+        "ok": 3,
+        "p50_s": 0.466,
+        "max_s": 0.571,
+        "tokens_per_s": 179.23713570985504,
+        "errors": []
+      },
+      {
+        "priority": 2,
+        "provider": "OPENAI",
+        "model": "gpt-4.1-mini",
+        "calls": 3,
+        "ok": 0,
+        "p50_s": null,
+        "max_s": null,
+        "tokens_per_s": null,
+        "errors": [
+          "HTTP 429"
+        ]
+      }
+    ],
+    "prompt": "In two sentences, explain what a search index is.",
+    "max_tokens": 64
+  }
+}

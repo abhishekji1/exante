@@ -1,0 +1,44 @@
+{
+ "environment": "live",
+ "base_url": "abhishek-1-gglacc/exante",
+ "measured_utc": "2026-12-21 01:34",
+ "results": {
+  "predict_judgment": {
+   "n": 3,
+   "first_ms": 2897,
+   "p50_ms": 3070,
+   "p95_ms": 8195,
+   "max_ms": 8195,
+   "first_call_ms": 8195
+  },
+  "predict_description": {
+   "n": 2,
+   "first_ms": 2463,
+   "p50_ms": 2511,
+   "p95_ms": 2560,
+   "max_ms": 2560,
+   "first_call_ms": 2560
+  },
+  "search": {
+   "n": 20,
+   "first_ms": 1923,
+   "p50_ms": 2038,
+   "p95_ms": 2140,
+   "max_ms": 2145,
+   "first_call_ms": 2008
+  },
+  "dashboard_laws": {
+   "n": 5,
+   "first_ms": 2105,
+   "p50_ms": 2269,
+   "p95_ms": 2439,
+   "max_ms": 2439,
+   "first_call_ms": 2439
+  },
+  "judgment_chars": [
+   18380,
+   5465,
+   8331
+  ]
+ }
+}
