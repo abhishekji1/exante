@@ -187,7 +187,7 @@ def status_view():
         ("AI answering now", f"{a['provider']} · {a['model']}" if a else "none", f"{s['llm_calls_today']} of {s['llm_daily_budget']} AI calls used today"),
         ("Predictions served", str(lat["predict"]["requests"]), f"p50 {lat['predict']['p50_ms']} ms · p95 {lat['predict']['p95_ms']} ms (this session)"),
         ("Search index", f"{s['index']['cases']:,} cases", ", ".join(f"{k} {v:,}" for k, v in s["index"]["by_source"].items())),
-        ("Hardware", "GPU attached" if s["cuda"] else "CPU", f"{s['torch_threads']} torch threads"),
+        ("Models run on", s["model_device"].upper(), f"{s['torch_threads']} torch threads"),
         ("Models trained", (s["trained_utc"] or "")[:16] + " UTC", f"torch {s['env'].get('torch', '?')} · transformers {s['env'].get('transformers', '?')}"),
     ])
     return info, pd.DataFrame(prov or [{"Priority": "-", "Provider": "No LLM key configured", "State": "-", "Next model": "-", "Note": ""}])
@@ -341,5 +341,7 @@ with gr.Blocks(title="ExAnte: Supreme Court judgment analytics") as demo:
             demo.load(status_view, outputs=[s_cards, s_prov])
 
 if __name__ == "__main__":
-    demo.queue(default_concurrency_limit=2).launch(server_name=os.environ.get("HOST", "127.0.0.1"),
-                                                   server_port=int(os.environ.get("PORT", "7860")))
+    on_space = bool(os.environ.get("SPACE_ID"))           # a Space must listen on 0.0.0.0:7860
+    host = os.environ.get("HOST") or os.environ.get("GRADIO_SERVER_NAME") or ("0.0.0.0" if on_space else "127.0.0.1")
+    port = int(os.environ.get("PORT") or os.environ.get("GRADIO_SERVER_PORT") or 7860)
+    demo.queue(default_concurrency_limit=2).launch(server_name=host, server_port=port)

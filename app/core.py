@@ -325,4 +325,4 @@ def status() -> dict:
                       "bm25_vocab": int(W.shape[1])},
             "trained_utc": METRICS.get("generated_utc"), "env": METRICS.get("env"), "llm": llm,
             "llm_calls_today": LLM_BUDGET.used(), "llm_daily_budget": LLM_BUDGET.limit, "latency": lat,
-            "torch_threads": torch.get_num_threads(), "cuda": torch.cuda.is_available()}
+            "torch_threads": torch.get_num_threads(), "model_device": str(next(MODELS["full"].parameters()).device)}
